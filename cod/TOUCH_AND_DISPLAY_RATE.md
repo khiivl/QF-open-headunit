@@ -60,6 +60,10 @@ fade/theme work. **OHU reads** the system touch state to pick its default send r
 `touchPanelOverride` and `hardwareComposer` rows stay hidden in `codos`.
 **Why ours differs:** his route assumes root or an ADB shell; CoD OS has neither for an app and a root-owned node needs a system helper. The register and the value are the same, the writer and the lifetime are not.
 
+## 4a. Done in codos.5 (head lead, 28.11)
+Registry row 276: `persist.sys.qf001.touch_rate` (USER, persist; `1` = the person confirmed the fast report rate, `0`/absent = factory; writer TrialManager only). OHU reads it and never writes it
+(`utils/SystemTouchRate.kt`): `1` -> default send rate 240 Hz, else 120 Hz; used by `Settings.touchSendRate` in `codos` only while the person has chosen no rate. Test `SystemTouchRateTest`.
+
 ## 5. Open
 - Source of «90 Hz» (Volodymyr / owner), then a read of `dumpsys display` on 198 by the head lead's go.
 - Contract extension for a generic trial-feature read (HWC_CONTRACT → touch_rate) is the head lead's; OHU code follows it.
