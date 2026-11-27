@@ -40,6 +40,11 @@ class CodosAccessPointGateTest {
         gateBefore("utils/WifiStackRecovery.kt", "suspend fun restartWifi(", "P2pStackWedgePolicy.RESTART_COMMAND")
     }
 
+    @Test fun theMagiskOverlaysAreNotInstalledInCodos() {
+        gateBefore("utils/AppFadeOverlay.kt", "fun applyAtStart(", "enable(app)")
+        gateBefore("utils/StatusBarButtons.kt", "fun applyAtStart(", "hide(app)")
+    }
+
     @Test fun autoEnableHotspotIsOffByDefaultInCodos() {
         val text = File(root, "utils/Settings.kt").readText()
         assertTrue(text.contains("prefs.getBoolean(\"auto-enable-hotspot\", !com.andrerinas.openheadunit.BuildConfig.CODOS)"))

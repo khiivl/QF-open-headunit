@@ -90,6 +90,8 @@ class SettingsProfilePolicyTest {
         assertTrue("hardwareComposer" in hidden)
         assertTrue("touchPanelOverride" in hidden)
         assertTrue("autoEnableHotspot" in hidden)
+        assertTrue("appFade" in hidden)
+        assertTrue("hideStatusBarButtons" in hidden)
     }
 
     @Test fun otherBuildsKeepTheChoiceOfConnectionTypes() {
