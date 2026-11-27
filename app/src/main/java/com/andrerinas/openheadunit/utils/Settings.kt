@@ -1357,7 +1357,10 @@ class Settings(private val context: Context) {
     // that many a second. A QF panel reports about 95, which a 60 fps map shows as judder, so those units start at 120.
     var touchSendRate: Int
         get() = if (prefs.contains("touch-send-rate")) prefs.getInt("touch-send-rate", 0)
-            else if (com.andrerinas.openheadunit.connection.zlinkcarplay.ZlinkScreenPolicy.getInstalledPackages(context).isNotEmpty()) 120 else 0
+            else if (com.andrerinas.openheadunit.connection.zlinkcarplay.ZlinkScreenPolicy.getInstalledPackages(context).isNotEmpty())
+                // CoD OS: follows the system touch state (persist.sys.qf001.touch_rate, read only): fast -> 240, else 120.
+                (if (com.andrerinas.openheadunit.BuildConfig.CODOS) SystemTouchRate.defaultSendRate() else 120)
+            else 0
         set(value) { prefs.edit().putInt("touch-send-rate", value).apply() }
 
     /** Puts the send rate back to this unit's default. */
