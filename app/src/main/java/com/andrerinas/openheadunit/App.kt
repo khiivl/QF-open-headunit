@@ -49,69 +49,6 @@ class App : Application(), Application.ActivityLifecycleCallbacks {
         // CoD OS: this process knows of no session; drops an earlier process's value and clears on a crash (contract section 10).
         com.andrerinas.openheadunit.connection.ProjectionSessionPublisher.start(this)
         registerActivityLifecycleCallbacks(this)
-        // The unit starts with the Hardware Composer off; put it back on if the user chose that.
-        try {
-            if (com.andrerinas.openheadunit.utils.Settings(this).hardwareComposer) {
-                com.andrerinas.openheadunit.utils.HardwareComposer.apply(this, true, delayMs = 15_000L)
-            }
-        } catch (e: Exception) {
-            com.andrerinas.openheadunit.utils.AppLog.w("HardwareComposer: not applied at start: ${e.message}")
-        }
-        // The app fade, switched on again after a restart if the user chose it.
-        com.andrerinas.openheadunit.utils.AppFadeOverlay.applyAtStart(this, delayMs = 15_000L)
-        com.andrerinas.openheadunit.utils.StatusBarButtons.applyAtStart(this, delayMs = 17_000L)
-        // Our own picture on CarPlay's car-maker tile, mounted again after each reboot.
-        if (!com.andrerinas.openheadunit.BuildConfig.CODOS &&
-            com.andrerinas.openheadunit.connection.zlinkcarplay.ZlinkScreenPolicy.getInstalledPackages(this).isNotEmpty()) {
-            com.andrerinas.openheadunit.connection.zlinkcarplay.CarPlayHomeIcon.apply(this)
-        }
-        // The touch panel comes up at its own rate after a reboot; raise it again if the user chose that.
-        try {
-            if (com.andrerinas.openheadunit.utils.Settings(this).touchPanelOverride) {
-                com.andrerinas.openheadunit.utils.TouchPanelOverride.apply(this, true, delayMs = 15_000L)
-            }
-        } catch (e: Exception) {
-            com.andrerinas.openheadunit.utils.AppLog.w("TouchPanelOverride: not applied at start: ${e.message}")
-        }
-        // The root-only debug switch lives in settings and is read by the shell code from this copy.
-        try {
-            val shellSettings = com.andrerinas.openheadunit.utils.Settings(this)
-            com.andrerinas.openheadunit.utils.OemAppManager.rootOnly = shellSettings.rootOnlyDebug
-            com.andrerinas.openheadunit.utils.OemAppManager.preferRoot = shellSettings.shellRootPreferred
-        } catch (_: Exception) {
-        }
-        // A single projection chosen (or restored from a backup) while the other one was the running mode.
-        run {
-            val settings = com.andrerinas.openheadunit.utils.Settings(this)
-            com.andrerinas.openheadunit.connection.zlinkcarplay.ProjectionModePolicy
-                .mustSwitchTo(settings.projectionAvailability, settings.projectionMode)
-                ?.let { settings.projectionMode = it }
-        }
-        // A Cancel from before this process started still holds CarPlay back.
-        if (com.andrerinas.openheadunit.connection.UserCancelHold.isHeld(this)) {
-            com.andrerinas.openheadunit.connection.zlinkcarplay.ZlinkHub.holdOffUntilConnect()
-        }
-        com.andrerinas.openheadunit.connection.zlinkcarplay.ZlinkService.sync(this)
-        // Listens for the car coming back on for the life of the process, since ACC off stops the service that did.
-        com.andrerinas.openheadunit.app.AccOnReceiver.register(this)
-        // Brings the projection back after the unit's camera view.
-        com.andrerinas.openheadunit.app.CameraReturn.register(this)
-        // Connects a phone plugged into the cable even when the Android Auto service is not running.
-        com.andrerinas.openheadunit.app.UsbAttachReceiver.register(this)
-        com.andrerinas.openheadunit.connection.wifi.modes.nativeaa.EarlyHotspot.start(this)
-        com.andrerinas.openheadunit.utils.QfUnitSetup.pin(this)
-        // zLink's hotspot is the network Android Auto and CarPlay run on, and it only carries them well on 5 GHz: make sure
-        // it is, a little after start so the adb bridge it goes through is up.
-        // CoD OS: the hotspot's band is the system's; OHU does not rewrite the unit's hotspot configuration at every start (owner, 24.11).
-        if (!com.andrerinas.openheadunit.BuildConfig.CODOS &&
-            com.andrerinas.openheadunit.connection.zlinkcarplay.ZlinkScreenPolicy.getInstalledPackages(this).isNotEmpty()) {
-            kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.Dispatchers.IO).launch {
-                kotlinx.coroutines.delay(20_000L)
-                com.andrerinas.openheadunit.utils.HotspotConfigClient.ensure5Ghz(this@App)
-            }
-        }
-        com.andrerinas.openheadunit.connection.modulephone.ModulePhoneWatcher.start(this)
-        com.andrerinas.openheadunit.connection.modulephone.PhoneKindLearner.start(this)
 
         try {
             val packageReceiver = object : BroadcastReceiver() {
@@ -212,6 +149,8 @@ class App : Application(), Application.ActivityLifecycleCallbacks {
         val settings = Settings(this) // Create a Settings instance
         AppLog.init(settings, this) // Initialize AppLog with settings for conditional logging
 
+        startFeaturesThatNeedSettings()
+
         // Sync auto-start settings to device-protected storage so that
         // BootCompleteReceiver, UsbAttachedActivity, and AutoStartReceiver
         // can read them during locked boot (before user unlock)
@@ -234,6 +173,78 @@ class App : Application(), Application.ActivityLifecycleCallbacks {
                 OemAppManager.runAutoKillIfEnabled(this@App)
             }
         }
+    }
+
+    /**
+     * What this app starts with at process start and that reads Settings (credential-encrypted storage) or the object graph.
+     * A process that is created before the first unlock (a Direct Boot broadcast, or the system restarting while the user is still
+     * locked) must not run it: `Settings(this)` throws IllegalStateException in Application.onCreate and takes the process down
+     * (📻 stand 198, 27.11: three crashes in App.onCreate). Called from [initUnlockedOnce], so once, at start or at unlock.
+     */
+    private fun startFeaturesThatNeedSettings() {
+        // The unit starts with the Hardware Composer off; put it back on if the user chose that.
+        try {
+            if (com.andrerinas.openheadunit.utils.Settings(this).hardwareComposer) {
+                com.andrerinas.openheadunit.utils.HardwareComposer.apply(this, true, delayMs = 15_000L)
+            }
+        } catch (e: Exception) {
+            com.andrerinas.openheadunit.utils.AppLog.w("HardwareComposer: not applied at start: ${e.message}")
+        }
+        // The app fade, switched on again after a restart if the user chose it.
+        com.andrerinas.openheadunit.utils.AppFadeOverlay.applyAtStart(this, delayMs = 15_000L)
+        com.andrerinas.openheadunit.utils.StatusBarButtons.applyAtStart(this, delayMs = 17_000L)
+        // Our own picture on CarPlay's car-maker tile, mounted again after each reboot.
+        if (!com.andrerinas.openheadunit.BuildConfig.CODOS &&
+            com.andrerinas.openheadunit.connection.zlinkcarplay.ZlinkScreenPolicy.getInstalledPackages(this).isNotEmpty()) {
+            com.andrerinas.openheadunit.connection.zlinkcarplay.CarPlayHomeIcon.apply(this)
+        }
+        // The touch panel comes up at its own rate after a reboot; raise it again if the user chose that.
+        try {
+            if (com.andrerinas.openheadunit.utils.Settings(this).touchPanelOverride) {
+                com.andrerinas.openheadunit.utils.TouchPanelOverride.apply(this, true, delayMs = 15_000L)
+            }
+        } catch (e: Exception) {
+            com.andrerinas.openheadunit.utils.AppLog.w("TouchPanelOverride: not applied at start: ${e.message}")
+        }
+        // The root-only debug switch lives in settings and is read by the shell code from this copy.
+        try {
+            val shellSettings = com.andrerinas.openheadunit.utils.Settings(this)
+            com.andrerinas.openheadunit.utils.OemAppManager.rootOnly = shellSettings.rootOnlyDebug
+            com.andrerinas.openheadunit.utils.OemAppManager.preferRoot = shellSettings.shellRootPreferred
+        } catch (_: Exception) {
+        }
+        // A single projection chosen (or restored from a backup) while the other one was the running mode.
+        run {
+            val settings = com.andrerinas.openheadunit.utils.Settings(this)
+            com.andrerinas.openheadunit.connection.zlinkcarplay.ProjectionModePolicy
+                .mustSwitchTo(settings.projectionAvailability, settings.projectionMode)
+                ?.let { settings.projectionMode = it }
+        }
+        // A Cancel from before this process started still holds CarPlay back.
+        if (com.andrerinas.openheadunit.connection.UserCancelHold.isHeld(this)) {
+            com.andrerinas.openheadunit.connection.zlinkcarplay.ZlinkHub.holdOffUntilConnect()
+        }
+        com.andrerinas.openheadunit.connection.zlinkcarplay.ZlinkService.sync(this)
+        // Listens for the car coming back on for the life of the process, since ACC off stops the service that did.
+        com.andrerinas.openheadunit.app.AccOnReceiver.register(this)
+        // Brings the projection back after the unit's camera view.
+        com.andrerinas.openheadunit.app.CameraReturn.register(this)
+        // Connects a phone plugged into the cable even when the Android Auto service is not running.
+        com.andrerinas.openheadunit.app.UsbAttachReceiver.register(this)
+        com.andrerinas.openheadunit.connection.wifi.modes.nativeaa.EarlyHotspot.start(this)
+        com.andrerinas.openheadunit.utils.QfUnitSetup.pin(this)
+        // zLink's hotspot is the network Android Auto and CarPlay run on, and it only carries them well on 5 GHz: make sure
+        // it is, a little after start so the adb bridge it goes through is up.
+        // CoD OS: the hotspot's band is the system's; OHU does not rewrite the unit's hotspot configuration at every start (owner, 24.11).
+        if (!com.andrerinas.openheadunit.BuildConfig.CODOS &&
+            com.andrerinas.openheadunit.connection.zlinkcarplay.ZlinkScreenPolicy.getInstalledPackages(this).isNotEmpty()) {
+            kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.Dispatchers.IO).launch {
+                kotlinx.coroutines.delay(20_000L)
+                com.andrerinas.openheadunit.utils.HotspotConfigClient.ensure5Ghz(this@App)
+            }
+        }
+        com.andrerinas.openheadunit.connection.modulephone.ModulePhoneWatcher.start(this)
+        com.andrerinas.openheadunit.connection.modulephone.PhoneKindLearner.start(this)
     }
 
     private var unlockedInitDone = false
