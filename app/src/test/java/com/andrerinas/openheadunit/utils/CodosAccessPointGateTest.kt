@@ -47,6 +47,10 @@ class CodosAccessPointGateTest {
         gateBefore("utils/ScreenRefresh.kt", "suspend fun set(", "switch(app")
     }
 
+    @Test fun theWrightAccentPropertyIsNotReadInCodos() {
+        gateBefore("utils/AccentColor.kt", "private fun readProperty(", "SystemProperties")
+    }
+
     @Test fun autoEnableHotspotIsOffByDefaultInCodos() {
         val text = File(root, "utils/Settings.kt").readText()
         assertTrue(text.contains("prefs.getBoolean(\"auto-enable-hotspot\", !com.andrerinas.openheadunit.BuildConfig.CODOS)"))
