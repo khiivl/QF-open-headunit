@@ -143,7 +143,9 @@ class App : Application(), Application.ActivityLifecycleCallbacks {
 
         // Root support
         component.suExecutor.register()
-        if (Build.VERSION.SDK_INT >= 26)
+        // CoD OS: the Wi-Fi scan control is a Shizuku/ADB helper for units that need it (ROOT_TO_SYSTEM row 25); here it would only keep a
+        // 5 s poll loop alive for nothing (polling audit 28.11).
+        if (Build.VERSION.SDK_INT >= 26 && !com.andrerinas.openheadunit.BuildConfig.CODOS)
             com.andrerinas.openheadunit.connection.wifi.scan.WifiScanControl.initialize(this)
 
         val settings = Settings(this) // Create a Settings instance

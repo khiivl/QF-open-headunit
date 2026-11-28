@@ -122,6 +122,10 @@ object ProjectionSessionPublisher {
     @Volatile private var warned = false
     @Volatile private var appContext: Context? = null
 
+    /** Whether an Android Auto session is up now (set from the one connection-state setter). */
+    @Volatile var sessionUp = false
+        private set
+
     private val writer = ProjectionSessionWriter(
         send = { m ->
             val ctx = appContext ?: throw IllegalStateException("no context yet")
@@ -161,7 +165,13 @@ object ProjectionSessionPublisher {
     fun onState(context: Context?, state: CommManager.ConnectionState, type: ProjectionConnection.Type?) {
         if (!BuildConfig.CODOS || context == null) return
         appContext = context.applicationContext
-        writer.apply(ProjectionSessionPolicy.isUp(state), type)
+        val up = ProjectionSessionPolicy.isUp(state)
+        if (up != sessionUp) {
+            sessionUp = up
+            // The key log is followed only while a session is up (see BridgeVoiceKeyWatcher.sync).
+            try { com.andrerinas.openheadunit.input.BridgeVoiceKeyWatcher.sync(appContext!!) } catch (_: Throwable) { }
+        }
+        writer.apply(up, type)
     }
 
     /** A safety net for service stop: publishes what the state really is, so a stop never leaves a stale answer. */

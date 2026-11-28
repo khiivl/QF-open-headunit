@@ -47,6 +47,19 @@ class CodosAccessPointGateTest {
         gateBefore("utils/ScreenRefresh.kt", "suspend fun set(", "switch(app")
     }
 
+    @Test fun theVoiceKeyLogIsFollowedOnlyWhileASessionIsUpInCodos() {
+        val text = File(root, "input/BridgeVoiceKeyWatcher.kt").readText().replace("\r\n", "\n")
+        val sync = text.substring(text.indexOf("fun sync("))
+        assertTrue(sync.contains("ProjectionSessionPublisher.sessionUp"))
+        assertTrue(sync.indexOf("sessionNeeded") < sync.indexOf("job = CoroutineScope"))
+    }
+
+    @Test fun theWifiScanControlLoopIsNotStartedInCodos() {
+        val text = File(root, "App.kt").readText().replace("\r\n", "\n")
+        val i = text.indexOf("WifiScanControl.initialize(this)")
+        assertTrue(i > 0 && text.substring(maxOf(0, i - 200), i).contains("BuildConfig.CODOS"))
+    }
+
     @Test fun theWrightAccentPropertyIsNotReadInCodos() {
         gateBefore("utils/AccentColor.kt", "private fun readProperty(", "SystemProperties")
     }

@@ -53,6 +53,8 @@ object ZlinkHub {
                 videoSink = null
             }
             _hasActiveSessionFlow.value = hasActiveSession
+            // The unit's key log is followed only while a session is up (BridgeVoiceKeyWatcher.sync).
+            try { com.andrerinas.openheadunit.App.instance?.let { app -> com.andrerinas.openheadunit.input.BridgeVoiceKeyWatcher.sync(app) } } catch (_: Throwable) { }
             broadcastSessionState(it)
         }
     )
