@@ -54,6 +54,9 @@ class SoftApCredentialsProvider(
     companion object {
         /** How often to look for the access point while waiting for it to come up. */
         private const val POLL_INTERVAL_MS = 1_000L
+        /** CoD OS: how long the resolve loop sleeps while no access point is on air; the AP-enabled event wakes it earlier. */
+        private const val CODOS_NO_AP_POLL_MS = 30_000L
+        private const val AP_STATE_ENABLED = 13 // WifiManager.WIFI_AP_STATE_ENABLED
 
         /** How long to keep looking before giving up and saying so. */
         private const val RESOLVE_BUDGET_MS = 30_000L
@@ -136,6 +139,11 @@ class SoftApCredentialsProvider(
 
     private val apStateReceiver = object : BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent) {
+            // CoD OS: the system raises the AP; look at once when it is up (the loop sleeps long while none is on air).
+            if (com.andrerinas.openheadunit.BuildConfig.CODOS && intent.getIntExtra(EXTRA_WIFI_AP_STATE, -1) == AP_STATE_ENABLED) {
+                refresh()
+                return
+            }
             if (intent.getIntExtra(EXTRA_WIFI_AP_STATE, -1) != WIFI_AP_STATE_DISABLED) return
             AppLog.w("SoftApCredentials: The hotspot went down — the credentials the phone was given are no longer valid.")
             onInvalidated?.invoke()
@@ -330,7 +338,10 @@ class SoftApCredentialsProvider(
                         }
                     }
                 }
-                delay(POLL_INTERVAL_MS)
+                // CoD OS: the access point is the system's and this app never raises it, so with none on air there is nothing to look for
+                // every second; the AP-enabled event below ends the wait at once. (polling audit 28.11: this loop was ~1 scan/s for ever, since
+                // the handshake's refresh() restarts it every 10 s)
+                delay(if (com.andrerinas.openheadunit.BuildConfig.CODOS && chosen == null) CODOS_NO_AP_POLL_MS else POLL_INTERVAL_MS)
             }
         }
     }

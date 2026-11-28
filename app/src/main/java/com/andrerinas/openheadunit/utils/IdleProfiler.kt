@@ -56,10 +56,12 @@ object IdleProfiler {
                         if (thread.state != Thread.State.RUNNABLE || frames.isEmpty()) continue
                         // A parked worker sits in park/wait; a running one has our code or the library's on top.
                         if (frames[0].methodName == "park" || frames[0].methodName == "nativePoll") continue
-                        busy++
-                        val ours = frames.firstOrNull { it.className.startsWith("com.andrerinas") }
-                        val key = if (ours != null) "${name.substringBefore('-')} ${ours.className}.${ours.methodName}:${ours.lineNumber}"
-                        else "${name.substringBefore('-')} (library only) ${frames[0].className}.${frames[0].methodName}"
+                        // Blocked in native I/O is RUNNABLE to the VM but costs no CPU: counted apart.
+                        val top = frames[0].methodName
+                        val blocked = top == "poll" || top == "socketRead0" || top == "epollWait" || top == "accept" || top == "read" || top == "recvfrom"
+                        if (!blocked) busy++
+                        val shown = frames.take(5).joinToString(" < ") { "${it.className.substringAfterLast('.')}.${it.methodName}:${it.lineNumber}" }
+                        val key = "${name.substringBefore('-')} ${if (blocked) "BLOCKED " else ""}$shown"
                         counts[key] = (counts[key] ?: 0) + 1
                     }
                     Thread.sleep(PERIOD_MS)
