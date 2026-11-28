@@ -92,6 +92,7 @@ class SettingsProfilePolicyTest {
         assertTrue("autoEnableHotspot" in hidden)
         assertTrue("appFade" in hidden)
         assertTrue("hideStatusBarButtons" in hidden)
+        assertTrue("screenFastRefresh" in hidden)
     }
 
     @Test fun otherBuildsKeepTheChoiceOfConnectionTypes() {

@@ -43,6 +43,8 @@ class CodosAccessPointGateTest {
     @Test fun theMagiskOverlaysAreNotInstalledInCodos() {
         gateBefore("utils/AppFadeOverlay.kt", "fun applyAtStart(", "enable(app)")
         gateBefore("utils/StatusBarButtons.kt", "fun applyAtStart(", "hide(app)")
+        gateBefore("utils/ScreenRefresh.kt", "fun applyAtStart(", "Settings(app)")
+        gateBefore("utils/ScreenRefresh.kt", "suspend fun set(", "switch(app")
     }
 
     @Test fun autoEnableHotspotIsOffByDefaultInCodos() {
