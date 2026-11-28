@@ -49,6 +49,8 @@ class App : Application(), Application.ActivityLifecycleCallbacks {
         // CoD OS: this process knows of no session; drops an earlier process's value and clears on a crash (contract section 10).
         com.andrerinas.openheadunit.connection.ProjectionSessionPublisher.start(this)
         registerActivityLifecycleCallbacks(this)
+        // CoD OS measuring aid: idle until a shell broadcasts com.andrerinas.openheadunit.PROFILE (needs the DUMP permission).
+        com.andrerinas.openheadunit.utils.IdleProfiler.register(this)
 
         try {
             val packageReceiver = object : BroadcastReceiver() {
