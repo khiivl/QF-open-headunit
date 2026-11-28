@@ -134,6 +134,9 @@ class SoftApCredentialsProvider(
      */
     @Volatile private var reportedConfigUnreadable = false
 
+    /** Whether the last pass of the resolve loop found no access point on air (CoD OS sleeps long then). */
+    @Volatile private var lastPassNoAp = false
+
     /** The interface the "not on air" warning was last said for; it is said again only when that changes (the loop asks about once a second). */
     @Volatile private var notOnAirReportedFor: String? = null
 
@@ -269,7 +272,9 @@ class SoftApCredentialsProvider(
                 }
                 val chosen = pickApInterface()
                 val apName = chosen?.iface?.name ?: "the access point"
-                when (if (chosen == null) SoftApCredentialsAttempt.NO_AP_YET else publish(chosen)) {
+                val attemptResult = if (chosen == null) SoftApCredentialsAttempt.NO_AP_YET else publish(chosen)
+                lastPassNoAp = attemptResult == SoftApCredentialsAttempt.NO_AP_YET
+                when (attemptResult) {
                     SoftApCredentialsAttempt.PUBLISHED -> return@launch
 
                     SoftApCredentialsAttempt.CONFIG_UNREADABLE -> {
@@ -341,7 +346,7 @@ class SoftApCredentialsProvider(
                 // CoD OS: the access point is the system's and this app never raises it, so with none on air there is nothing to look for
                 // every second; the AP-enabled event below ends the wait at once. (polling audit 28.11: this loop was ~1 scan/s for ever, since
                 // the handshake's refresh() restarts it every 10 s)
-                delay(if (com.andrerinas.openheadunit.BuildConfig.CODOS && chosen == null) CODOS_NO_AP_POLL_MS else POLL_INTERVAL_MS)
+                delay(if (com.andrerinas.openheadunit.BuildConfig.CODOS && lastPassNoAp) CODOS_NO_AP_POLL_MS else POLL_INTERVAL_MS)
             }
         }
     }
@@ -460,6 +465,13 @@ class SoftApCredentialsProvider(
     private fun publish(chosen: ChosenInterface): SoftApCredentialsAttempt {
         val iface = chosen.iface
         val ip = iface.siteLocalIpv4 ?: return SoftApCredentialsAttempt.NO_AP_YET
+
+        // CoD OS: the system owns the AP. When it says none is running, an interface with an address (eth0, a modem bridge) is some other
+        // network: answer at once, without the shell read of the hostapd file below (a fork on every pass; polling audit 28.11).
+        if (com.andrerinas.openheadunit.BuildConfig.CODOS && !chosen.namedByUser &&
+            SoftApStateReader.read(context) == SoftApState.NOT_ENABLED) {
+            return SoftApCredentialsAttempt.NO_AP_YET
+        }
 
         // User's override first, then the system's own configuration: getSoftApConfiguration() is
         // reflection over a non-public API and can simply refuse on a locked-down device. What the

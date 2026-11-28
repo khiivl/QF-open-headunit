@@ -134,8 +134,8 @@ android {
             minSdk = 21
             // Our own build counter on top of the author's code: versionCode = author's * 100 + build (129 -> 12910; was *10 up to build 9, 1299), so a rebuild of the
             // same author version still installs over the last one and a later author version (130 -> 1301) always sorts above it.
-            versionNameSuffix = "-codos.11"
-            versionCode = (defaultConfig.versionCode ?: 0) * 100 + 11
+            versionNameSuffix = "-codos.12"
+            versionCode = (defaultConfig.versionCode ?: 0) * 100 + 12
             // The unit is ARM: x86 / x86_64 would be dead weight in a system partition image.
             ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a") }
             buildConfigField("boolean", "CODOS", "true")
