@@ -55,7 +55,7 @@ object SettingsProfilePolicy {
         "autoStartSettings", "autoConnectSettings", "killOnDisconnect", "raiseProjectionDuringCall", "showOverLockScreen",
         "aaExitAction", "allowExternalConfiguration",
         "keymap", "gestures", "enableRotary", "mediaKeyRouting", "mediaKeyRoutingScopeHint", "volumeKeysToPhone", "voiceKeyFromBridge",
-        "gpsNavigation", "showNavigationNotifications", "fullNavigationData", "thirdPartyAccess",
+        "gpsNavigation", "showNavigationNotifications", "thirdPartyAccess",
         "loadingScreen", "hideClock", "hidePhoneSignal", "hideBatteryLevel",
         "autoEnableHotspot", "externalBtModuleControlsHint", "externalBtModuleLastPhone",
         "nativeDriverSelectionMode", "nativeDriverSelectionTimeout", "nativePreferredDevice", "nativePokeBt",

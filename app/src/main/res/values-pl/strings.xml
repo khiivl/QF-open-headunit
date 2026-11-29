@@ -353,6 +353,9 @@
     <string name="auto_connecting_single_usb">Automatyczne łączenie z urządzeniem USB…</string>
     <string name="video_codec">Kodek wideo</string>
     <string name="video_codec_help">Wybiera format wideo wysyłany przez telefon. Auto pozwala aplikacji wybrać spośród tego, co ta stacja potrafi zdekodować. H.265 daje ostrzejszy obraz przy tej samej przepływności. H.264 działa na każdym dekoderze. Zmień go, gdy obraz się zacina lub pozostaje czarny. Wybór obowiązuje od następnego połączenia.</string>
+    <string name="gal_compatibility_mode">Tryb zgodności (GAL 1.2)</string>
+    <string name="gal_compatibility_mode_summary">Żąda tylko pierwotnej wersji protokołu. Działa od następnego połączenia.</string>
+    <string name="gal_compatibility_mode_help">Aplikacja żąda od telefonu wersji GAL 6.1. Jeśli Android Auto na telefonie odpowie starszą wersją, aplikacja zażąda wersji 1.6. Te wersje udostępniają nowsze funkcje dźwięku, wideo i wyświetlania. Włącz ten tryb tylko wtedy, gdy telefon nawiązuje połączenie, ale potem nie działa prawidłowo. Aplikacja żąda wtedy wersji GAL 1.2, tak jak w poprzednich wydaniach, bez tych funkcji. GAL to protokół projekcji, a nie wersja systemu Android ani aplikacji Android Auto. Działa od następnego połączenia.</string>
     <string name="fps_limit">Limit FPS</string>
     <string name="fps_limit_help">Najwyższa liczba klatek na sekundę, o którą ta stacja prosi Android Auto. Przy 60 ruch jest płynniejszy, ale potrzeba więcej przepustowości i mocy dekodera. Wybierz 30, jeśli obraz się opóźnia lub zacina. Działa od następnego połączenia.</string>
     <string name="save">Zapisz</string>
@@ -556,9 +559,6 @@
     <string name="show_navigation_notifications">Powiadomienia nawigacji</string>
     <string name="show_navigation_notifications_description">Pokaż „Za X metrów Y” i aktualną ulicę w powiadomieniach (do debugowania).</string>
     <string name="show_navigation_notifications_help">Pokazuje następny skręt z nawigacji Android Auto jako powiadomienie na tej stacji, z odległością i ulicą. Użyj tego, aby sprawdzić, czy dane o skręcie docierają z telefonu.</string>
-    <string name="full_navigation_data">Pełne dane nawigacji (pasy ruchu)</string>
-    <string name="full_navigation_data_description">Prosi telefon o pasy ruchu i pełny następny krok</string>
-    <string name="full_navigation_data_help">Telefon wysyła nawigację w jednej z dwóch postaci. Stacji, która prosi o protokół Android Auto 1.2 (domyślny), wysyła tylko ikonę skrętu, drogę i odległość. Od wersji 1.6 wysyła pełny następny krok: manewr, pasy ruchu, zjazd z ronda, cel i czas przyjazdu. Po włączeniu aplikacja prosi o 1.6, a powiadomienie nawigacji i aplikacje towarzyszące dostają pełne dane. Działa od następnego połączenia.</string>
     <string name="third_party_access_title">Aplikacje towarzyszące</string>
     <string name="third_party_access_description">Wysyłaj dane nawigacji i multimediów do wybranych aplikacji</string>
     <string name="third_party_access_help">Niektóre aplikacje obsługują własny wyświetlacz, na przykład zestaw wskaźników, i potrzebują wiadomości nawigacji i multimediów z telefonu. Open Headunit przekazuje je bez zmian, tylko do zaznaczonych aplikacji i tylko podczas sesji. Domyślnie żadna aplikacja nie jest zaznaczona. Każda aplikacja jest powiązana ze swoim certyfikatem podpisu: jeśli zostanie zastąpiona aplikacją podpisaną innym kluczem, nie dostaje niczego, dopóki nie zaznaczysz jej ponownie.</string>

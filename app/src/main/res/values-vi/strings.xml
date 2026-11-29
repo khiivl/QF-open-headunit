@@ -373,6 +373,9 @@
     <string name="auto_connecting_single_usb">Đang tự kết nối thiết bị USB…</string>
     <string name="video_codec">Codec video</string>
     <string name="video_codec_help">Chọn định dạng video mà điện thoại gửi. Tự động để ứng dụng chọn trong số những gì thiết bị này giải mã được. H.265 cho hình ảnh nét hơn ở cùng tốc độ dữ liệu. H.264 chạy trên mọi bộ giải mã. Hãy đổi khi hình ảnh bị giật hoặc vẫn đen. Lựa chọn áp dụng từ lần kết nối tiếp theo.</string>
+    <string name="gal_compatibility_mode">Chế độ tương thích (GAL 1.2)</string>
+    <string name="gal_compatibility_mode_summary">Chỉ yêu cầu phiên bản ban đầu của giao thức. Áp dụng ở lần kết nối tiếp theo.</string>
+    <string name="gal_compatibility_mode_help">Ứng dụng yêu cầu điện thoại dùng GAL 6.1. Nếu Android Auto trên điện thoại phản hồi bằng một phiên bản cũ hơn, ứng dụng yêu cầu phiên bản 1.6. Các phiên bản này cho phép sử dụng các tính năng âm thanh, video và hiển thị mới hơn. Chỉ bật chế độ này nếu điện thoại kết nối được nhưng sau đó hoạt động không bình thường. Khi đó, ứng dụng yêu cầu GAL 1.2 như trong các bản phát hành trước và không có các tính năng đó. GAL là giao thức trình chiếu, không phải phiên bản Android hay phiên bản ứng dụng Android Auto. Áp dụng ở lần kết nối tiếp theo.</string>
     <string name="fps_limit">Giới hạn FPS</string>
     <string name="fps_limit_help">Tốc độ khung hình cao nhất mà thiết bị này yêu cầu từ Android Auto. 60 cho chuyển động mượt hơn nhưng cần nhiều băng thông và sức mạnh giải mã hơn. Chọn 30 nếu hình ảnh bị trễ hoặc giật. Áp dụng ở lần kết nối tiếp theo.</string>
     <string name="save">Lưu</string>
@@ -572,9 +575,6 @@
     <string name="show_navigation_notifications">Thông báo điều hướng</string>
     <string name="show_navigation_notifications_description">Hiển thị \"Trong X mét làm Y\" và tên đường hiện tại trong thông báo (để gỡ lỗi).</string>
     <string name="show_navigation_notifications_help">Hiện chỗ rẽ tiếp theo từ dẫn đường của Android Auto dưới dạng thông báo trên thiết bị này, kèm khoảng cách và tên đường. Dùng để kiểm tra dữ liệu chỗ rẽ có đến từ điện thoại không.</string>
-    <string name="full_navigation_data">Dữ liệu dẫn đường đầy đủ (làn đường)</string>
-    <string name="full_navigation_data_description">Yêu cầu điện thoại gửi làn đường và đầy đủ bước tiếp theo</string>
-    <string name="full_navigation_data_help">Điện thoại gửi dẫn đường theo một trong hai dạng. Với thiết bị yêu cầu giao thức Android Auto 1.2 (mặc định), điện thoại chỉ gửi biểu tượng rẽ, tên đường và khoảng cách. Từ 1.6 trở lên, điện thoại gửi đầy đủ bước tiếp theo: thao tác, làn đường, lối ra vòng xuyến, điểm đến và giờ đến. Khi bật, ứng dụng yêu cầu 1.6, nên thông báo dẫn đường và ứng dụng đồng hành nhận được dữ liệu đầy đủ. Có hiệu lực từ lần kết nối tiếp theo.</string>
     <string name="third_party_access_title">Ứng dụng đồng hành</string>
     <string name="third_party_access_description">Gửi dữ liệu dẫn đường và đa phương tiện đến ứng dụng bạn chọn</string>
     <string name="third_party_access_help">Một số ứng dụng điều khiển màn hình riêng, ví dụ cụm đồng hồ, và cần tin nhắn dẫn đường và đa phương tiện từ điện thoại. Open Headunit chuyển tiếp chúng nguyên vẹn, chỉ đến các ứng dụng bạn đánh dấu và chỉ trong một phiên. Mặc định không ứng dụng nào được đánh dấu. Mỗi ứng dụng gắn với chứng chỉ ký của nó: nếu bị thay bằng ứng dụng ký bằng khóa khác, nó sẽ không nhận được gì cho đến khi bạn đánh dấu lại.</string>

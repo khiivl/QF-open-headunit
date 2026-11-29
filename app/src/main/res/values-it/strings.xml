@@ -384,6 +384,9 @@
     <string name="auto_connecting_single_usb">Connessione automatica al dispositivo USB…</string>
     <string name="video_codec">Codec video</string>
     <string name="video_codec_help">Sceglie il formato video che invia il telefono. Auto lascia scegliere all\'app tra ciò che questa unità sa decodificare. H.265 dà un\'immagine più nitida a parità di velocità dati. H.264 funziona su ogni decoder. Cambialo se l\'immagine scatta o resta nera. La scelta vale dalla prossima connessione.</string>
+    <string name="gal_compatibility_mode">Modalità di compatibilità (GAL 1.2)</string>
+    <string name="gal_compatibility_mode_summary">Richiede solo la versione originale del protocollo. Vale dalla connessione successiva.</string>
+    <string name="gal_compatibility_mode_help">L\'app chiede al telefono GAL 6.1. Se Android Auto sul telefono risponde con una versione precedente, l\'app chiede la 1.6. Queste versioni abilitano funzioni audio, video e di visualizzazione più recenti. Attiva questa modalità solo se il telefono si connette ma poi non funziona correttamente. In questo caso l\'app chiede GAL 1.2 come nelle versioni precedenti, senza queste funzioni. GAL è il protocollo di proiezione, non la versione di Android o dell\'app Android Auto. Vale dalla connessione successiva.</string>
     <string name="fps_limit">Limite FPS</string>
     <string name="fps_limit_help">Il frame rate massimo che questa unità chiede ad Android Auto. Con 60 il movimento è più fluido, ma servono più banda e più potenza del decodificatore. Scegli 30 se l\'immagine è in ritardo o a scatti. Vale dalla connessione successiva.</string>
     <string name="save">Salva</string>
@@ -563,9 +566,6 @@
     <string name="show_navigation_notifications">Notifiche di navigazione</string>
     <string name="show_navigation_notifications_description">Mostra \"Tra X metri fai Y\" e la strada attuale nelle notifiche (per il debug).</string>
     <string name="show_navigation_notifications_help">Mostra la prossima svolta della navigazione di Android Auto come notifica su questa unità, con distanza e strada. Usalo per verificare che i dati della svolta arrivino dal telefono.</string>
-    <string name="full_navigation_data">Dati di navigazione completi (corsie)</string>
-    <string name="full_navigation_data_description">Chiede al telefono le corsie e il passo successivo completo</string>
-    <string name="full_navigation_data_help">Il telefono invia la navigazione in una di due forme. A un\'unità che chiede il protocollo Android Auto 1.2, quello predefinito, invia solo un\'icona di svolta, la strada e la distanza. Dalla 1.6 invia il passo successivo completo: manovra, corsie, uscita della rotonda, destinazione e orario di arrivo. Se attivo, l\'app chiede la 1.6, e la notifica di navigazione e le app companion ricevono i dati completi. Vale dalla connessione successiva.</string>
     <string name="third_party_access_title">App companion</string>
     <string name="third_party_access_description">Invia i dati di navigazione e multimediali alle app che scegli</string>
     <string name="third_party_access_help">Alcune app gestiscono un proprio display, ad esempio il quadro strumenti, e hanno bisogno dei messaggi di navigazione e multimediali del telefono. Open Headunit li inoltra senza modificarli, solo alle app che spunti e solo durante una sessione. Nessuna app è spuntata per impostazione predefinita. Ogni app è legata al suo certificato di firma: se viene sostituita da una firmata con un\'altra chiave, non riceve nulla finché non la spunti di nuovo.</string>

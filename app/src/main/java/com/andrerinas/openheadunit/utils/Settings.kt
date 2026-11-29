@@ -268,13 +268,6 @@ class Settings(private val context: Context) {
             prefs.edit().putBoolean("show-navigation-notifications", value).apply()
         }
 
-    /** Ask the phone for protocol 1.6, so it sends the full navigation step with lanes (see FullNavigationProfile). */
-    var fullNavigationData: Boolean
-        get() = prefs.getBoolean("full-navigation-data", false)
-        set(value) {
-            prefs.edit().putBoolean("full-navigation-data", value).apply()
-        }
-
     /** Mirror phone now-playing (title, artist, duration, art) in the system media session. */
     var syncMediaSessionWithAaMetadata: Boolean
         get() = prefs.getBoolean(KEY_SYNC_MEDIA_SESSION_AA_METADATA, false)
@@ -1215,19 +1208,6 @@ class Settings(private val context: Context) {
         set(value) { prefs.edit().putBoolean("debug-video-low-latency", value).apply() }
 
     /**
-     * Experiment, set over adb with no row of its own: with SurfaceView, hand each decoded frame to the display on its own
-     * refresh (see [com.andrerinas.openheadunit.decoder.video.VsyncPacer]) instead of the instant it is decoded.
-     */
-    var debugPacedRelease: Boolean
-        get() = prefs.getBoolean("debug-paced-release", false)
-        set(value) { prefs.edit().putBoolean("debug-paced-release", value).apply() }
-
-    /** Experiment: how many milliseconds before a refresh a frame must be released to make it. 4 by default. */
-    var debugPacedLeadMs: Int
-        get() = prefs.getInt("debug-paced-lead-ms", 4)
-        set(value) { prefs.edit().putInt("debug-paced-lead-ms", value).apply() }
-
-    /**
      * Holds the feed thread for this many milliseconds after every frame it hands the codec,
      * simulating a decoder slower than the stream.
      *
@@ -1426,6 +1406,10 @@ class Settings(private val context: Context) {
     var carPlayTouchSmoothing: Boolean
         get() = prefs.getBoolean("carplay-touch-smoothing", true)
         set(value) { prefs.edit().putBoolean("carplay-touch-smoothing", value).apply() }
+    /** Requests only GAL 1.2, as releases before negotiation did. Applies at the next connection. */
+    var galCompatibilityMode: Boolean
+        get() = prefs.getBoolean("gal-compatibility-mode", false)
+        set(value) { prefs.edit().putBoolean("gal-compatibility-mode", value).apply() }
 
     var fpsLimit: Int
         get() = prefs.getInt("fps-limit", 60)

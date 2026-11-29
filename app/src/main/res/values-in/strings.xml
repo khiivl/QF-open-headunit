@@ -679,6 +679,9 @@
     <string name="auto_connecting_single_usb">Menghubungkan otomatis ke perangkat USB…</string>
     <string name="video_codec">Kodek Video</string>
     <string name="video_codec_help">Memilih format video yang dikirim ponsel. Auto membiarkan aplikasi memilih dari yang bisa didekode unit ini. H.265 memberi gambar lebih tajam pada laju data yang sama. H.264 berfungsi di semua dekoder. Ubah jika gambar tersendat atau tetap hitam. Pilihan berlaku mulai koneksi berikutnya.</string>
+    <string name="gal_compatibility_mode">Mode kompatibilitas (GAL 1.2)</string>
+    <string name="gal_compatibility_mode_summary">Hanya meminta versi awal protokol. Berlaku pada koneksi berikutnya.</string>
+    <string name="gal_compatibility_mode_help">Aplikasi meminta GAL 6.1 dari ponsel. Jika Android Auto di ponsel merespons dengan versi yang lebih lama, aplikasi meminta 1.6. Versi-versi tersebut mendukung fitur audio, video, dan tampilan yang lebih baru. Aktifkan mode ini hanya jika ponsel tersambung tetapi kemudian tidak berfungsi dengan semestinya. Aplikasi akan meminta GAL 1.2 seperti pada rilis sebelumnya, tanpa fitur-fitur tersebut. GAL adalah protokol proyeksi, bukan versi Android atau versi aplikasi Android Auto. Berlaku pada koneksi berikutnya.</string>
     <string name="fps_limit">Batas FPS</string>
     <string name="fps_limit_help">Frame rate tertinggi yang diminta unit ini dari Android Auto. Dengan 60, gerakan lebih mulus, tetapi butuh lebih banyak bandwidth dan daya decoder. Pilih 30 jika gambar tertinggal atau tersendat. Berlaku pada koneksi berikutnya.</string>
     <string name="save">Simpan</string>
@@ -1087,9 +1090,6 @@
     <string name="show_navigation_notifications">Notifikasi navigasi</string>
     <string name="show_navigation_notifications_description">Tampilkan \"Dalam X meter lakukan Y\" dan nama jalan saat ini di notifikasi (untuk debugging).</string>
     <string name="show_navigation_notifications_help">Menampilkan belokan berikutnya dari navigasi Android Auto sebagai notifikasi di unit ini, lengkap dengan jarak dan nama jalan. Gunakan untuk memeriksa apakah data belokan sampai dari ponsel.</string>
-    <string name="full_navigation_data">Data navigasi lengkap (lajur)</string>
-    <string name="full_navigation_data_description">Meminta lajur dan langkah berikutnya secara lengkap dari ponsel</string>
-    <string name="full_navigation_data_help">Ponsel mengirim navigasi dalam salah satu dari dua bentuk. Ke unit yang meminta protokol Android Auto 1.2 (bawaan), ponsel hanya mengirim ikon belokan, jalan, dan jarak. Mulai 1.6, ponsel mengirim langkah berikutnya secara lengkap: manuver, lajur, jalan keluar bundaran, tujuan, dan waktu tiba. Jika aktif, aplikasi meminta 1.6, sehingga notifikasi navigasi dan aplikasi pendamping mendapat data lengkap. Berlaku pada koneksi berikutnya.</string>
     <string name="third_party_access_title">Aplikasi pendamping</string>
     <string name="third_party_access_description">Kirim data navigasi dan media ke aplikasi yang Anda pilih</string>
     <string name="third_party_access_help">Beberapa aplikasi mengendalikan layar sendiri, misalnya panel instrumen, dan memerlukan pesan navigasi dan media dari ponsel. Open Headunit meneruskannya tanpa diubah, hanya ke aplikasi yang Anda centang dan hanya selama sesi berlangsung. Secara bawaan tidak ada aplikasi yang dicentang. Setiap aplikasi terikat ke sertifikat tanda tangannya: jika diganti dengan aplikasi yang ditandatangani kunci lain, aplikasi itu tidak menerima apa pun sampai Anda mencentangnya lagi.</string>

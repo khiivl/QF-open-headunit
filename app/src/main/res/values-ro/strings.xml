@@ -379,6 +379,9 @@
     <string name="auto_connecting_single_usb">Se conectează automat la USB…</string>
     <string name="video_codec">Codec video</string>
     <string name="video_codec_help">Alege formatul video trimis de telefon. Auto lasă aplicația să aleagă dintre ce poate decoda această unitate. H.265 dă o imagine mai clară la același debit. H.264 merge pe orice decodor. Schimbă-l dacă imaginea se blochează sau rămâne neagră. Alegerea se aplică de la următoarea conectare.</string>
+    <string name="gal_compatibility_mode">Mod de compatibilitate (GAL 1.2)</string>
+    <string name="gal_compatibility_mode_summary">Cere doar versiunea inițială a protocolului. Se aplică la următoarea conexiune.</string>
+    <string name="gal_compatibility_mode_help">Aplicația cere telefonului GAL 6.1. Dacă Android Auto de pe telefon răspunde cu o versiune mai veche, aplicația cere versiunea 1.6. Aceste versiuni permit funcții audio, video și de afișare mai noi. Activează acest mod doar dacă telefonul se conectează, dar apoi nu funcționează corect. În acest caz, aplicația cere GAL 1.2, ca în versiunile anterioare, fără aceste funcții. GAL este protocolul de proiecție, nu versiunea sistemului Android și nici versiunea aplicației Android Auto. Se aplică la următoarea conexiune.</string>
     <string name="fps_limit">Limită FPS</string>
     <string name="fps_limit_help">Cea mai mare rată de cadre pe care această unitate o cere de la Android Auto. 60 oferă mișcare mai fluidă, dar cere mai multă lățime de bandă și putere de decodare. Alege 30 dacă imaginea întârzie sau sacadează. Se aplică la următoarea conexiune.</string>
     <string name="save">Salvează</string>
@@ -556,9 +559,6 @@
     <string name="show_navigation_notifications">Notificări de navigare</string>
     <string name="show_navigation_notifications_description">Afișează „Peste X metri Y” și strada curentă în notificări (pentru depanare).</string>
     <string name="show_navigation_notifications_help">Arată următoarea manevră din navigarea Android Auto ca notificare pe această unitate, cu distanța și strada. Folosește-o ca să verifici dacă datele despre manevre ajung de la telefon.</string>
-    <string name="full_navigation_data">Date de navigare complete (benzi)</string>
-    <string name="full_navigation_data_description">Cere telefonului benzile și pasul următor complet</string>
-    <string name="full_navigation_data_help">Telefonul trimite navigarea într-una din două forme. Unei unități care cere protocolul Android Auto 1.2, cel implicit, îi trimite doar o pictogramă de viraj, drumul și distanța. De la 1.6 trimite pasul următor complet: manevra, benzile, ieșirea din sensul giratoriu, destinația și ora sosirii. Activat, aplicația cere 1.6, iar notificarea de navigare și aplicațiile însoțitoare primesc datele complete. Se aplică de la următoarea conectare.</string>
     <string name="third_party_access_title">Aplicații însoțitoare</string>
     <string name="third_party_access_description">Trimite date de navigare și media către aplicațiile alese</string>
     <string name="third_party_access_help">Unele aplicații comandă un ecran propriu, de exemplu bordul, și au nevoie de mesajele de navigare și media ale telefonului. Open Headunit le transmite nemodificate, doar aplicațiilor pe care le bifezi și doar în timpul unei sesiuni. Implicit nicio aplicație nu este bifată. Fiecare aplicație este legată de certificatul ei de semnare: dacă este înlocuită de una semnată cu altă cheie, nu mai primește nimic până o bifezi din nou.</string>

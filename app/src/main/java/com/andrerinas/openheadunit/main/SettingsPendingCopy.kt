@@ -19,7 +19,6 @@ import com.andrerinas.openheadunit.utils.Settings
 class SettingsPendingCopy {
     var useGps: Boolean? = null
     var showNavigationNotifications: Boolean? = null
-    var fullNavigationData: Boolean? = null
     var syncMediaSessionAaMetadata: Boolean? = null
     var autoResumePlaybackOnReconnect: Boolean? = null
     var resolution: Int? = null
@@ -30,11 +29,11 @@ class SettingsPendingCopy {
     var fullscreenMode: Settings.FullscreenMode? = null
     var viewMode: Settings.ViewMode? = null
     var carPlayTouchSmoothing: Boolean? = null
-    var pacedRelease: Boolean? = null
     var forceSoftware: Boolean? = null
     var softwareVideoDecoder: Settings.SoftwareVideoDecoder? = null
     var videoCodec: String? = null
     var touchSendRate: Int? = null
+    var galCompatibilityMode: Boolean? = null
     var fpsLimit: Int? = null
     var bluetoothAddress: String? = null
     var bluetoothAnnounceSkip: Boolean? = null
@@ -125,7 +124,6 @@ class SettingsPendingCopy {
     fun loadFrom(settings: Settings) {
         useGps = settings.useGpsForNavigation
         showNavigationNotifications = settings.showNavigationNotifications
-        fullNavigationData = settings.fullNavigationData
         syncMediaSessionAaMetadata = settings.syncMediaSessionWithAaMetadata
         autoResumePlaybackOnReconnect = settings.autoResumePlaybackOnReconnect
         resolution = settings.resolutionId
@@ -136,11 +134,11 @@ class SettingsPendingCopy {
         fullscreenMode = settings.fullscreenMode
         viewMode = settings.viewMode
         carPlayTouchSmoothing = settings.carPlayTouchSmoothing
-        pacedRelease = settings.debugPacedRelease
         forceSoftware = settings.forceSoftwareDecoding
         softwareVideoDecoder = settings.softwareVideoDecoder
         videoCodec = settings.videoCodec
         touchSendRate = settings.touchSendRate
+        galCompatibilityMode = settings.galCompatibilityMode
         fpsLimit = settings.fpsLimit
         bluetoothAddress = settings.bluetoothAddress
         bluetoothAnnounceSkip = BluetoothAnnouncePolicy.isSkip(settings.bluetoothAnnounceMode)
@@ -232,7 +230,6 @@ class SettingsPendingCopy {
     fun differsFrom(settings: Settings): Boolean =
         useGps != settings.useGpsForNavigation ||
         showNavigationNotifications != settings.showNavigationNotifications ||
-        fullNavigationData != settings.fullNavigationData ||
         syncMediaSessionAaMetadata != settings.syncMediaSessionWithAaMetadata ||
         autoResumePlaybackOnReconnect != settings.autoResumePlaybackOnReconnect ||
         resolution != settings.resolutionId ||
@@ -243,11 +240,11 @@ class SettingsPendingCopy {
         fullscreenMode != settings.fullscreenMode ||
         viewMode != settings.viewMode ||
         carPlayTouchSmoothing != settings.carPlayTouchSmoothing ||
-        pacedRelease != settings.debugPacedRelease ||
         forceSoftware != settings.forceSoftwareDecoding ||
         softwareVideoDecoder != settings.softwareVideoDecoder ||
         videoCodec != settings.videoCodec ||
         touchSendRate != settings.touchSendRate ||
+        galCompatibilityMode != settings.galCompatibilityMode ||
         fpsLimit != settings.fpsLimit ||
         bluetoothAddress != settings.bluetoothAddress ||
         bluetoothAnnounceSkip != BluetoothAnnouncePolicy.isSkip(settings.bluetoothAnnounceMode) ||

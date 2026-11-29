@@ -186,7 +186,6 @@ class SettingsFragment : Fragment() {
     private var pendingEsp32RelayEnabled: Boolean? = null
     private var pendingUseGps by pending::useGps
     private var pendingShowNavigationNotifications by pending::showNavigationNotifications
-    private var pendingFullNavigationData by pending::fullNavigationData
     private var pendingSyncMediaSessionAaMetadata by pending::syncMediaSessionAaMetadata
     private var pendingAutoResumePlaybackOnReconnect by pending::autoResumePlaybackOnReconnect
     private var pendingResolution by pending::resolution
@@ -356,11 +355,11 @@ class SettingsFragment : Fragment() {
         super.onStop()
     }
 
-    private var pendingPacedRelease by pending::pacedRelease
     private var pendingForceSoftware by pending::forceSoftware
     private var pendingSoftwareVideoDecoder by pending::softwareVideoDecoder
     private var pendingVideoCodec by pending::videoCodec
     private var pendingTouchSendRate by pending::touchSendRate
+    private var pendingGalCompatibilityMode by pending::galCompatibilityMode
     private var pendingFpsLimit by pending::fpsLimit
     private var pendingBluetoothAddress by pending::bluetoothAddress
     private var pendingBluetoothAnnounceSkip by pending::bluetoothAnnounceSkip
@@ -797,7 +796,6 @@ class SettingsFragment : Fragment() {
 
         pendingUseGps?.let { if (it != settings.useGpsForNavigation) settings.useGpsForNavigation = it }
         pendingShowNavigationNotifications?.let { if (it != settings.showNavigationNotifications) settings.showNavigationNotifications = it }
-        pendingFullNavigationData?.let { if (it != settings.fullNavigationData) settings.fullNavigationData = it }
         pendingSyncMediaSessionAaMetadata?.let { if (it != settings.syncMediaSessionWithAaMetadata) settings.syncMediaSessionWithAaMetadata = it }
         pendingAutoResumePlaybackOnReconnect?.let { if (it != settings.autoResumePlaybackOnReconnect) settings.autoResumePlaybackOnReconnect = it }
         // The way back from a link the app measured as too slow: it lowered the profile after three
@@ -816,11 +814,11 @@ class SettingsFragment : Fragment() {
         val oldViewMode = settings.viewMode
         pendingViewMode?.let { if (it != settings.viewMode) settings.viewMode = it }
         pendingCarPlayTouchSmoothing?.let { if (it != settings.carPlayTouchSmoothing) settings.carPlayTouchSmoothing = it }
-        pendingPacedRelease?.let { if (it != settings.debugPacedRelease) settings.debugPacedRelease = it }
         pendingForceSoftware?.let { if (it != settings.forceSoftwareDecoding) settings.forceSoftwareDecoding = it }
         pendingSoftwareVideoDecoder?.let { if (it != settings.softwareVideoDecoder) settings.softwareVideoDecoder = it }
         pendingVideoCodec?.let { if (it != settings.videoCodec) settings.videoCodec = it }
         pendingTouchSendRate?.let { if (it != settings.touchSendRate) settings.touchSendRate = it }
+        pendingGalCompatibilityMode?.let { if (it != settings.galCompatibilityMode) settings.galCompatibilityMode = it }
         pendingFpsLimit?.let { if (it != settings.fpsLimit) settings.fpsLimit = it }
         pendingBluetoothAddress?.let { if (it != settings.bluetoothAddress) settings.bluetoothAddress = it }
         pendingBluetoothAnnounceSkip?.let {
@@ -1031,6 +1029,7 @@ class SettingsFragment : Fragment() {
         requiresRestart = pendingResolution != settings.resolutionId ||
                           pendingVideoFitMode != settings.videoFitMode ||
                           pendingVideoCodec != settings.videoCodec ||
+                          pendingGalCompatibilityMode != settings.galCompatibilityMode ||
                           pendingFpsLimit != settings.fpsLimit ||
                           pendingDpi != settings.dpiPixelDensity ||
                           pendingPixelAspectRatioE4 != settings.pixelAspectRatioE4 ||
@@ -1060,6 +1059,7 @@ class SettingsFragment : Fragment() {
         requiresServiceRestart = pendingResolution != settings.resolutionId ||
                           pendingVideoFitMode != settings.videoFitMode ||
                           pendingVideoCodec != settings.videoCodec ||
+                          pendingGalCompatibilityMode != settings.galCompatibilityMode ||
                           pendingFpsLimit != settings.fpsLimit ||
                           pendingDpi != settings.dpiPixelDensity ||
                           pendingPixelAspectRatioE4 != settings.pixelAspectRatioE4 ||
@@ -2020,24 +2020,19 @@ class SettingsFragment : Fragment() {
             helpResId = R.string.view_mode_help,
             searchKeywords = kw(R.string.surface_view, R.string.texture_view, R.string.gles_view),
             value = when (pendingViewMode) {
-                Settings.ViewMode.SURFACE -> getString(
-                    if (pendingPacedRelease == true) R.string.paced_surface_view else R.string.surface_view)
+                Settings.ViewMode.SURFACE -> getString(R.string.surface_view)
                 Settings.ViewMode.TEXTURE -> getString(R.string.texture_view)
                 Settings.ViewMode.GLES -> getString(R.string.gles_view)
                 else -> getString(R.string.surface_view)
             },
             onClick = { _ ->
                 val viewModes = arrayOf(getString(R.string.surface_view), getString(R.string.texture_view),
-                    getString(R.string.gles_view), getString(R.string.paced_surface_view))
-                // The fourth choice is SurfaceView with its frames paced to the display.
-                val mode = pendingViewMode ?: settings.viewMode
-                val currentIdx = if (mode == Settings.ViewMode.SURFACE && pendingPacedRelease == true) 3 else mode.value
+                    getString(R.string.gles_view))
+                val currentIdx = (pendingViewMode ?: settings.viewMode).value
                 MaterialAlertDialogBuilder(requireContext(), R.style.DarkAlertDialog)
                     .setTitle(R.string.change_view_mode)
                     .setSingleChoiceItems(viewModes, currentIdx) { dialog, which ->
-                        pendingPacedRelease = which == 3
-                        if (which == 3) pendingViewMode = Settings.ViewMode.SURFACE
-                        else Settings.ViewMode.fromInt(which)?.let { pendingViewMode = it }
+                        Settings.ViewMode.fromInt(which)?.let { pendingViewMode = it }
                         checkChanges()
                         dialog.dismiss()
                         updateSettingsList()
@@ -2130,6 +2125,21 @@ class SettingsFragment : Fragment() {
             searchKeywords = "2.4 GHz band resolution fps limit hotspot wifi direct video",
             onCheckedChanged = { isChecked ->
                 pendingNarrowBandProfileCap = isChecked
+                checkChanges()
+                updateSettingsList()
+            }
+        ))
+
+        // The protocol version the next connection requests; it restarts the service like the codec.
+        items.add(SettingItem.ToggleSettingEntry(
+            stableId = "galCompatibilityMode",
+            nameResId = R.string.gal_compatibility_mode,
+            descriptionResId = R.string.gal_compatibility_mode_summary,
+            helpResId = R.string.gal_compatibility_mode_help,
+            isChecked = pendingGalCompatibilityMode ?: settings.galCompatibilityMode,
+            searchKeywords = "GAL protocol version 1.2 1.6 6.1 compatibility Android Auto",
+            onCheckedChanged = { isChecked ->
+                pendingGalCompatibilityMode = isChecked
                 checkChanges()
                 updateSettingsList()
             }
@@ -2837,20 +2847,6 @@ class SettingsFragment : Fragment() {
             isChecked = pendingShowNavigationNotifications ?: settings.showNavigationNotifications,
             onCheckedChanged = { isChecked ->
                 pendingShowNavigationNotifications = isChecked
-                checkChanges()
-                updateSettingsList()
-            }
-        ))
-
-        // Protocol 1.6 instead of 1.2: the phone then sends the full next step with lanes (see FullNavigationProfile).
-        items.add(SettingItem.ToggleSettingEntry(
-            stableId = "fullNavigationData",
-            nameResId = R.string.full_navigation_data,
-            descriptionResId = R.string.full_navigation_data_description,
-            helpResId = R.string.full_navigation_data_help,
-            isChecked = pendingFullNavigationData ?: settings.fullNavigationData,
-            onCheckedChanged = { isChecked ->
-                pendingFullNavigationData = isChecked
                 checkChanges()
                 updateSettingsList()
             }

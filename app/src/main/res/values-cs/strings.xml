@@ -353,6 +353,9 @@
     <string name="auto_connecting_single_usb">Automatické připojování k USB zařízení…</string>
     <string name="video_codec">Video kodek</string>
     <string name="video_codec_help">Vybírá formát videa, který telefon posílá. Auto nechá aplikaci vybrat z toho, co toto autorádio umí dekódovat. H.265 dává ostřejší obraz při stejné datové rychlosti. H.264 funguje na každém dekodéru. Změňte ho, když obraz sekává nebo zůstává černý. Volba platí od dalšího připojení.</string>
+    <string name="gal_compatibility_mode">Režim kompatibility (GAL 1.2)</string>
+    <string name="gal_compatibility_mode_summary">Vyžádá pouze původní verzi protokolu. Platí od dalšího připojení.</string>
+    <string name="gal_compatibility_mode_help">Aplikace od telefonu žádá GAL 6.1. Pokud Android Auto v telefonu odpoví starší verzí, aplikace požádá o 1.6. Tyto verze umožňují novější funkce zvuku, videa a zobrazení. Tento režim zapněte, jen když se telefon připojí, ale pak nefunguje správně. Aplikace pak stejně jako v dřívějších vydáních požádá o GAL 1.2, bez těchto funkcí. GAL je protokol projekce, nikoli verze systému Android nebo aplikace Android Auto. Platí od dalšího připojení.</string>
     <string name="fps_limit">Limit FPS</string>
     <string name="fps_limit_help">Nejvyšší snímková frekvence, kterou tato jednotka od Android Auto žádá. 60 dává plynulejší pohyb, ale potřebuje větší šířku pásma a výkon dekodéru. Pokud obraz zaostává nebo sekává, zvolte 30. Platí od dalšího připojení.</string>
     <string name="save">Uložit</string>
@@ -558,9 +561,6 @@
     <string name="show_navigation_notifications">Oznámení navigace</string>
     <string name="show_navigation_notifications_description">Zobrazit v oznámeních „Za X metrů Y“ a aktuální ulici (pro ladění).</string>
     <string name="show_navigation_notifications_help">Zobrazí další odbočku z navigace Android Auto jako oznámení na této jednotce, s vzdáleností a ulicí. Použijte to ke kontrole, že data o odbočkách z telefonu dorazí.</string>
-    <string name="full_navigation_data">Úplná navigační data (jízdní pruhy)</string>
-    <string name="full_navigation_data_description">Požádá telefon o jízdní pruhy a celý další krok</string>
-    <string name="full_navigation_data_help">Telefon posílá navigaci v jedné ze dvou podob. Jednotce, která žádá protokol Android Auto 1.2 (výchozí), posílá jen ikonu odbočení, silnici a vzdálenost. Od verze 1.6 posílá celý další krok: manévr, jízdní pruhy, výjezd z kruhového objezdu, cíl a čas příjezdu. Když je zapnuto, aplikace žádá 1.6 a oznámení navigace i doprovodné aplikace dostávají úplná data. Platí od dalšího připojení.</string>
     <string name="third_party_access_title">Doprovodné aplikace</string>
     <string name="third_party_access_description">Posílat navigační a mediální data vybraným aplikacím</string>
     <string name="third_party_access_help">Některé aplikace ovládají vlastní displej, například přístrojový štít, a potřebují navigační a mediální zprávy z telefonu. Open Headunit je předává beze změny, jen aplikacím, které zaškrtnete, a jen během relace. Ve výchozím stavu není zaškrtnutá žádná aplikace. Každá aplikace je vázaná na svůj podpisový certifikát: pokud ji nahradí aplikace podepsaná jiným klíčem, nedostane nic, dokud ji znovu nezaškrtnete.</string>

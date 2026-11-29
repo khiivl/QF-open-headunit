@@ -6,6 +6,9 @@ import com.andrerinas.openheadunit.aap.AapMessage
 import com.andrerinas.openheadunit.aap.AapTransport
 import com.andrerinas.openheadunit.aap.NarrowBandProfilePolicy
 import com.andrerinas.openheadunit.aap.VehicleIdentityPolicy
+import com.andrerinas.openheadunit.aap.GalConnectionContract
+import com.andrerinas.openheadunit.aap.GalMediaOffer
+import com.andrerinas.openheadunit.aap.applyGuidanceConfigurations
 import com.andrerinas.openheadunit.aap.VehicleTypePolicy
 import com.andrerinas.openheadunit.input.KeyCode
 import com.andrerinas.openheadunit.aap.protocol.AudioConfigs
@@ -20,16 +23,24 @@ import com.andrerinas.openheadunit.utils.AppLog
 import com.andrerinas.openheadunit.utils.HeadUnitScreenConfig
 import com.andrerinas.openheadunit.utils.VideoFallbackPolicy
 import com.andrerinas.openheadunit.aap.AudioSessionConfig
-import com.andrerinas.openheadunit.aap.FullNavigationProfile
-import com.google.protobuf.Message
 
-internal class ServiceDiscoveryResponse(context: Context, audioConfig: AudioSessionConfig, transport: AapTransport)
-    : AapMessage(Channel.ID_CTR, Control.ControlMsgType.MESSAGE_SERVICE_DISCOVERY_RESPONSE_VALUE, makeProto(context, audioConfig, transport)) {
+internal class ServiceDiscoveryResponse private constructor(proto: Control.ServiceDiscoveryResponse)
+    : AapMessage(Channel.ID_CTR, Control.ControlMsgType.MESSAGE_SERVICE_DISCOVERY_RESPONSE_VALUE, proto) {
+    constructor(context: Context, audioConfig: AudioSessionConfig, transport: AapTransport, contract: GalConnectionContract)
+        : this(makeProto(context, audioConfig, transport, contract))
+
+    val bluetoothAddress = proto.servicesList.firstOrNull { it.hasBluetoothService() }?.bluetoothService?.carAddress
+    val mediaOffer = GalMediaOffer.from(proto)
+    val sensorTypes = proto.servicesList.filter { it.hasSensorSourceService() }
+        .flatMap { it.sensorSourceService.sensorsList }.map { it.type.number }.toSet()
 
     companion object {
-        private fun makeProto(context: Context, audioConfig: AudioSessionConfig, transport: AapTransport): Message {
+        /** The least time between two navigation updates the phone is asked to keep to. */
+        private const val NAVIGATION_INTERVAL_MS = 500
+
+        private fun makeProto(context: Context, audioConfig: AudioSessionConfig, transport: AapTransport,
+                              contract: GalConnectionContract): Control.ServiceDiscoveryResponse {
             val settings = App.provide(context).settings
-            val fullNavigation = settings.fullNavigationData
             val geometry = HeadUnitScreenConfig.announceGeometry(transport, context, context.resources.displayMetrics, settings)
 
             val services = mutableListOf<Control.Service>()
@@ -122,6 +133,7 @@ internal class ServiceDiscoveryResponse(context: Context, audioConfig: AudioSess
                         setPixelAspectRatioE4(announcedPar)
                         setMarginWidth(phoneWidthMargin)
                         setMarginHeight(phoneHeightMargin)
+                        contract.display.initial(phoneWidthMargin, phoneHeightMargin)?.let { setUiConfig(it) }
                         setVideoCodecType(effectiveCodec)
                     }.build())
 
@@ -143,6 +155,7 @@ internal class ServiceDiscoveryResponse(context: Context, audioConfig: AudioSess
                             setPixelAspectRatioE4(announcedPar)
                             setMarginWidth(margins.width)
                             setMarginHeight(margins.height)
+                            contract.display.initial(margins.width, margins.height)?.let { setUiConfig(it) }
                             setVideoCodecType(effectiveCodec)
                         }.build())
                     }
@@ -203,7 +216,7 @@ internal class ServiceDiscoveryResponse(context: Context, audioConfig: AudioSess
                     service.mediaSinkService = Control.Service.MediaSinkService.newBuilder().also {
                         it.availableType = audioType
                         it.audioType = Media.AudioStreamType.SPEECH
-                        it.addAudioConfigs(AudioConfigs.get(Channel.ID_AU1))
+                        contract.applyGuidanceConfigurations(it, AudioConfigs.get(Channel.ID_AU1))
                     }.build()
                 }.build()
                 services.add(audio1)
@@ -306,16 +319,11 @@ internal class ServiceDiscoveryResponse(context: Context, audioConfig: AudioSess
             val navigationStatus = Control.Service.newBuilder().also { service ->
                 service.id = Channel.ID_NAV
                 service.navigationStatusService = Control.Service.NavigationStatusService.newBuilder()
-                    .setMinimumIntervalMs(FullNavigationProfile.navigationIntervalMs(fullNavigation))
+                    .setMinimumIntervalMs(NAVIGATION_INTERVAL_MS)
                     .setType(Control.Service.NavigationStatusService.ClusterType.ImageCodesOnly)
                     .build()
             }.build()
             services.add(navigationStatus)
-
-            val sessionConfig = (if (settings.hideClock) 0x01 else 0) or
-                (if (settings.hidePhoneSignal) 0x02 else 0) or
-                (if (settings.hideBatteryLevel) 0x04 else 0)
-            // 0x08 is "CAN_PLAY_NATIVE_MEDIA_DURING_VR"
 
             // Every type gets its own announced id. The phone looks its stored record up by
             // make/model/year and a hash of this id, and on a hit it stamps the stored vehicle type
@@ -332,12 +340,11 @@ internal class ServiceDiscoveryResponse(context: Context, audioConfig: AudioSess
                 vehicleId = announcedVehicleId
                 headUnitModel = settings.headUnitModel
                 headUnitMake = settings.headUnitMake
-                headUnitSoftwareBuild = FullNavigationProfile.softwareBuild(fullNavigation)
-                headUnitSoftwareVersion = FullNavigationProfile.softwareVersion(fullNavigation)
+                headUnitSoftwareBuild = "1"
+                headUnitSoftwareVersion = "0.1.0"
                 driverPosition = if (settings.rightHandDrive) Control.DriverPosition.DRIVER_POSITION_RIGHT else Control.DriverPosition.DRIVER_POSITION_LEFT
                 canPlayNativeMediaDuringVr = false
-                hideProjectedClock = settings.hideClock
-                sessionConfiguration = sessionConfig
+                contract.display.applyDiscoveryVisibility(this)
                 setDisplayName(settings.vehicleDisplayName)
 
                 setHeadunitInfo(com.andrerinas.openheadunit.aap.protocol.proto.Common.HeadUnitInfo.newBuilder().apply {
@@ -347,8 +354,8 @@ internal class ServiceDiscoveryResponse(context: Context, audioConfig: AudioSess
                     setModel(settings.vehicleModel)
                     setYear(settings.vehicleYear)
                     setVehicleId(announcedVehicleId)
-                    setHeadUnitSoftwareBuild(FullNavigationProfile.softwareBuild(fullNavigation))
-                    setHeadUnitSoftwareVersion(FullNavigationProfile.softwareVersion(fullNavigation))
+                    setHeadUnitSoftwareBuild("1")
+                    setHeadUnitSoftwareVersion("0.1.0")
                     // The phone stores this per head unit and reads it in a dozen places, and an
                     // absent field reads as a car. A motorcycle is the only claim it answers by
                     // recording with its own microphone, so the microphone setting overrides the

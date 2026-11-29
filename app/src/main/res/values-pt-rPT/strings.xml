@@ -680,6 +680,9 @@
     <string name="auto_connecting_single_usb">A ligar automaticamente ao dispositivo USB…</string>
     <string name="video_codec">Codec de vídeo</string>
     <string name="video_codec_help">Escolhe o formato de vídeo que o telemóvel envia. Auto deixa a aplicação escolher entre o que esta unidade consegue descodificar. O H.265 dá uma imagem mais nítida com o mesmo débito. O H.264 funciona em qualquer descodificador. Altere se a imagem bloquear ou ficar preta. A escolha aplica-se a partir da próxima ligação.</string>
+    <string name="gal_compatibility_mode">Modo de compatibilidade (GAL 1.2)</string>
+    <string name="gal_compatibility_mode_summary">Pede apenas a versão original do protocolo. Aplica-se na ligação seguinte.</string>
+    <string name="gal_compatibility_mode_help">A aplicação pede GAL 6.1 ao telemóvel. Se o Android Auto no telemóvel responder com uma versão anterior, a aplicação pede a versão 1.6. Estas versões permitem utilizar funcionalidades de áudio, vídeo e visualização mais recentes. Ative este modo apenas se o telemóvel estabelecer ligação, mas depois não funcionar corretamente. Nesse caso, a aplicação pede GAL 1.2, como nas versões anteriores, sem essas funcionalidades. GAL é o protocolo de projeção, não a versão do Android nem da aplicação Android Auto. Aplica-se na ligação seguinte.</string>
     <string name="fps_limit">Limite de FPS</string>
     <string name="fps_limit_help">A taxa de imagens mais alta que esta unidade pede ao Android Auto. Com 60, o movimento é mais fluido, mas é preciso mais largura de banda e mais potência do descodificador. Escolha 30 se a imagem se atrasar ou engasgar. Aplica-se na ligação seguinte.</string>
     <string name="save">Guardar</string>
@@ -1087,9 +1090,6 @@
     <string name="show_navigation_notifications">Notificações de navegação</string>
     <string name="show_navigation_notifications_description">Mostrar \"Em X metros faça Y\" e a rua atual nas notificações (para depuração).</string>
     <string name="show_navigation_notifications_help">Mostra a próxima curva da navegação do Android Auto como notificação nesta unidade, com a distância e a rua. Use para verificar se os dados da curva chegam do telemóvel.</string>
-    <string name="full_navigation_data">Dados de navegação completos (vias)</string>
-    <string name="full_navigation_data_description">Pede ao telemóvel as vias e o passo seguinte completo</string>
-    <string name="full_navigation_data_help">O telemóvel envia a navegação numa de duas formas. A uma unidade que pede o protocolo 1.2 do Android Auto, o predefinido, envia apenas um ícone de mudança de direção, a estrada e a distância. A partir da 1.6, envia o passo seguinte completo: manobra, vias, saída da rotunda, destino e hora de chegada. Ativado, a app pede a 1.6, e a notificação de navegação e as apps complementares recebem os dados completos. Aplica-se na próxima ligação.</string>
     <string name="third_party_access_title">Apps complementares</string>
     <string name="third_party_access_description">Enviar dados de navegação e multimédia para as apps escolhidas</string>
     <string name="third_party_access_help">Algumas apps controlam um ecrã próprio, por exemplo o quadrante, e precisam das mensagens de navegação e multimédia do telemóvel. O Open Headunit reencaminha-as sem alterações, apenas para as apps que assinalar e apenas durante uma sessão. Nenhuma app está assinalada por predefinição. Cada app fica ligada ao seu certificado de assinatura: se for substituída por uma assinada com outra chave, não recebe nada até a assinalar de novo.</string>

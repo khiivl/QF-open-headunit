@@ -609,7 +609,6 @@ If nothing happens, start CarPlay on your iPhone.</string>
     <string name="touch_send_rate_faster" translatable="false">Faster %1$d Hz</string>
     <string name="touch_send_rate_turbo" translatable="false">Turbo %1$d Hz</string>
     <string name="touch_send_rate_insane" translatable="false">Insane %1$d Hz</string>
-    <string name="paced_surface_view" translatable="false">Paced SurfaceView</string>
     <string name="status_bar_buttons">Hide Home and Back on the status bar</string>
     <string name="status_bar_buttons_summary">Takes the two buttons off the unit\'s status bar.</string>
     <string name="status_bar_buttons_help">Removes the Home and Back buttons from the status bar in every app, through a small system overlay installed as a Magisk module. Needs root. The first time, restart the unit to finish; after that it switches at once. Make sure the unit has another way Home, and another way back in apps that have none of their own.</string>
@@ -792,6 +791,9 @@ If nothing happens, start CarPlay on your iPhone.</string>
     <string name="auto_connecting_single_usb">Auto-connecting to USB device…</string>
     <string name="video_codec">Video Codec</string>
     <string name="video_codec_help">Chooses the video format the phone sends. Auto lets the app pick from what this unit can decode. H.265 gives a sharper picture at the same data rate. H.264 works on every decoder. Change it when the picture stutters or stays black. The choice applies from the next connection.</string>
+    <string name="gal_compatibility_mode">Compatibility mode (GAL 1.2)</string>
+    <string name="gal_compatibility_mode_summary">Request only the original protocol version. Applies at the next connection.</string>
+    <string name="gal_compatibility_mode_help">The app asks the phone for GAL 6.1, and for 1.6 when the phone\'s Android Auto answers with an older version. Those versions enable newer audio, video and display features. Turn this on only if a phone connects but then misbehaves: the app then requests GAL 1.2, as earlier releases did, without those features. GAL is the projection protocol, not the Android or Android Auto app version. Applies at the next connection.</string>
     <string name="fps_limit">FPS Limit</string>
     <string name="fps_limit_help">The highest frame rate this unit asks Android Auto for. 60 gives smoother motion, but needs more bandwidth and decoder power. Choose 30 if the picture lags or stutters. Applies at the next connection.</string>
     <string name="save">Save</string>
@@ -1267,9 +1269,6 @@ If nothing happens, start CarPlay on your iPhone.</string>
     <string name="show_navigation_notifications">Navigation notifications</string>
     <string name="show_navigation_notifications_description">Show \"In X meters do Y\" and current street in notifications (for debugging).</string>
     <string name="show_navigation_notifications_help">Shows the next turn from Android Auto navigation as a notification on this unit, with the distance and the street. Use it to check that turn data arrives from the phone.</string>
-    <string name="full_navigation_data">Full navigation data (lanes)</string>
-    <string name="full_navigation_data_description">Ask the phone for lanes and the full next step</string>
-    <string name="full_navigation_data_help">The phone sends navigation in one of two forms. To a unit that asks for Android Auto protocol 1.2, the default, it sends only a turn icon, the road and the distance. From 1.6 on it sends the full next step: maneuver, lanes, roundabout exit, destination and arrival time. On, this app asks for 1.6, so the navigation notification and companion apps get the full data. Takes effect on the next connection.</string>
     <string name="third_party_access_title">Companion apps</string>
     <string name="third_party_access_description">Send navigation and media data to apps you choose</string>
     <string name="third_party_access_help">Some apps drive a display of their own, for example the instrument cluster, and need the phone\'s navigation and media messages. Open Headunit passes them on unchanged, only to the apps you tick and only during a session. No app is ticked by default. Each app is tied to its signing certificate: an app replaced by one signed with another key gets nothing until you tick it again.</string>
