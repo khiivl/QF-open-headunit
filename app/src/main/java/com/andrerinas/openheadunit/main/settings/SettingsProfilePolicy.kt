@@ -80,6 +80,10 @@ object SettingsProfilePolicy {
         "touchPanelOverride",
         // The access point is the system's on CoD OS: this app never switches it on (HotspotManager.setHotspotEnabled).
         "autoEnableHotspot",
+        // The fade between apps and the hidden status bar buttons are system overlays installed as Magisk modules (root): not on CoD OS.
+        "appFade", "hideStatusBarButtons",
+        // The 90 Hz screen is a kernel panel-driver write (root); the display timing is the system's (cod/DISPLAY_RATE_SYSTEM_DESIGN.md).
+        "screenFastRefresh",
     )
 
     /** Settings that only mean something to CarPlay (zLink's own screens). */

@@ -132,11 +132,27 @@ object BridgeVoiceKeyWatcher {
     private const val LOGCAT_COMMAND = "logcat -T 1 -v brief -s McuKeyEventHandler:D"
     private var job: Job? = null
 
+    private const val BRIDGE_PACKAGE = "com.qf.ai.bridge"
+
+    /**
+     * CoD OS: the same tag filter, but only the bridge process's lines (`--pid`, applied inside logd), so the stream is not every line the
+     * unit logs. The pid is read when the stream (re)starts, i.e. at each session; without one the unfiltered command is used.
+     */
+    private fun codosLogcatCommand(): String {
+        val pid = try { SystemUidShell.exec("pidof $BRIDGE_PACKAGE").second.trim().split(" ").firstOrNull()?.toIntOrNull() } catch (_: Throwable) { null }
+        return if (pid != null) "logcat -T 1 -v brief --pid=$pid -s McuKeyEventHandler:D" else LOGCAT_COMMAND
+    }
+
     /** Starts or stops the watcher to match the setting; safe to call whenever the setting or the app state may have changed. */
     @Synchronized
     fun sync(context: Context) {
         val app = context.applicationContext
-        val wanted = Settings(app).voiceKeyFromBridge && ZlinkScreenPolicy.getInstalledPackages(app).isNotEmpty()
+        // CoD OS: the keys are only wanted while a phone session is up (Android Auto or CarPlay); with none, no `logcat` child runs at all
+        // (polling audit 28.11: the always-on stream cost ~200 logd wakeups a second). Re-evaluated at every session change.
+        val sessionNeeded = !BuildConfig.CODOS ||
+            com.andrerinas.openheadunit.connection.ProjectionSessionPublisher.sessionUp ||
+            com.andrerinas.openheadunit.connection.zlinkcarplay.ZlinkHub.hasActiveSession
+        val wanted = sessionNeeded && Settings(app).voiceKeyFromBridge && ZlinkScreenPolicy.getInstalledPackages(app).isNotEmpty()
         if (!wanted) { stop(); return }
         if (job?.isActive == true) return
         job = CoroutineScope(Dispatchers.IO + SupervisorJob()).launch { run(app) }
@@ -273,7 +289,7 @@ object BridgeVoiceKeyWatcher {
             }
             following = true
             val why = try {
-                if (BuildConfig.CODOS) SystemUidShell.streamLines(LOGCAT_COMMAND, onLine)
+                if (BuildConfig.CODOS) SystemUidShell.streamLines(codosLogcatCommand(), onLine)
                 else if (viaRoot) com.andrerinas.openheadunit.utils.OemAppManager.streamLinesAsRoot(LOGCAT_COMMAND, onLine)
                 else AdbManager.streamLines(app, LOGCAT_COMMAND, port, onLine)
             } finally {

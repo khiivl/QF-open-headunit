@@ -94,6 +94,9 @@ object AccentColor {
     }
 
     private fun readProperty(): String {
+        // CoD OS (owner, 28.11: «нам це не потрібно, в нас це в CarSettings»): the unit's colours come from the system itself; this app
+        // does not follow another app's accent property, so the app keeps its own colours.
+        if (com.andrerinas.openheadunit.BuildConfig.CODOS) return ""
         try {
             val properties = Class.forName("android.os.SystemProperties")
             val value = properties.getMethod("get", String::class.java, String::class.java)

@@ -54,6 +54,9 @@ class SoftApCredentialsProvider(
     companion object {
         /** How often to look for the access point while waiting for it to come up. */
         private const val POLL_INTERVAL_MS = 1_000L
+        /** CoD OS: how long the resolve loop sleeps while no access point is on air; the AP-enabled event wakes it earlier. */
+        private const val CODOS_NO_AP_POLL_MS = 30_000L
+        private const val AP_STATE_ENABLED = 13 // WifiManager.WIFI_AP_STATE_ENABLED
 
         /** How long to keep looking before giving up and saying so. */
         private const val RESOLVE_BUDGET_MS = 30_000L
@@ -131,11 +134,19 @@ class SoftApCredentialsProvider(
      */
     @Volatile private var reportedConfigUnreadable = false
 
+    /** Whether the last pass of the resolve loop found no access point on air (CoD OS sleeps long then). */
+    @Volatile private var lastPassNoAp = false
+
     /** The interface the "not on air" warning was last said for; it is said again only when that changes (the loop asks about once a second). */
     @Volatile private var notOnAirReportedFor: String? = null
 
     private val apStateReceiver = object : BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent) {
+            // CoD OS: the system raises the AP; look at once when it is up (the loop sleeps long while none is on air).
+            if (com.andrerinas.openheadunit.BuildConfig.CODOS && intent.getIntExtra(EXTRA_WIFI_AP_STATE, -1) == AP_STATE_ENABLED) {
+                refresh()
+                return
+            }
             if (intent.getIntExtra(EXTRA_WIFI_AP_STATE, -1) != WIFI_AP_STATE_DISABLED) return
             AppLog.w("SoftApCredentials: The hotspot went down — the credentials the phone was given are no longer valid.")
             onInvalidated?.invoke()
@@ -261,7 +272,9 @@ class SoftApCredentialsProvider(
                 }
                 val chosen = pickApInterface()
                 val apName = chosen?.iface?.name ?: "the access point"
-                when (if (chosen == null) SoftApCredentialsAttempt.NO_AP_YET else publish(chosen)) {
+                val attemptResult = if (chosen == null) SoftApCredentialsAttempt.NO_AP_YET else publish(chosen)
+                lastPassNoAp = attemptResult == SoftApCredentialsAttempt.NO_AP_YET
+                when (attemptResult) {
                     SoftApCredentialsAttempt.PUBLISHED -> return@launch
 
                     SoftApCredentialsAttempt.CONFIG_UNREADABLE -> {
@@ -330,7 +343,10 @@ class SoftApCredentialsProvider(
                         }
                     }
                 }
-                delay(POLL_INTERVAL_MS)
+                // CoD OS: the access point is the system's and this app never raises it, so with none on air there is nothing to look for
+                // every second; the AP-enabled event below ends the wait at once. (polling audit 28.11: this loop was ~1 scan/s for ever, since
+                // the handshake's refresh() restarts it every 10 s)
+                delay(if (com.andrerinas.openheadunit.BuildConfig.CODOS && lastPassNoAp) CODOS_NO_AP_POLL_MS else POLL_INTERVAL_MS)
             }
         }
     }
@@ -449,6 +465,13 @@ class SoftApCredentialsProvider(
     private fun publish(chosen: ChosenInterface): SoftApCredentialsAttempt {
         val iface = chosen.iface
         val ip = iface.siteLocalIpv4 ?: return SoftApCredentialsAttempt.NO_AP_YET
+
+        // CoD OS: the system owns the AP. When it says none is running, an interface with an address (eth0, a modem bridge) is some other
+        // network: answer at once, without the shell read of the hostapd file below (a fork on every pass; polling audit 28.11).
+        if (com.andrerinas.openheadunit.BuildConfig.CODOS && !chosen.namedByUser &&
+            SoftApStateReader.read(context) == SoftApState.NOT_ENABLED) {
+            return SoftApCredentialsAttempt.NO_AP_YET
+        }
 
         // User's override first, then the system's own configuration: getSoftApConfiguration() is
         // reflection over a non-public API and can simply refuse on a locked-down device. What the
