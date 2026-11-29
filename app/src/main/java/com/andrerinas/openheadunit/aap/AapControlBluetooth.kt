@@ -6,17 +6,28 @@ import com.andrerinas.openheadunit.aap.protocol.proto.Bluetooth
 import com.andrerinas.openheadunit.aap.protocol.proto.Common
 import com.andrerinas.openheadunit.utils.AppLog
 import com.andrerinas.openheadunit.utils.BluetoothHelper
+import com.andrerinas.openheadunit.utils.SystemProperties
 import java.util.concurrent.ExecutorService
 import java.util.concurrent.Executors
 import java.util.concurrent.RejectedExecutionException
 
-/** The GAL pairing service reports existing OS bonds; it never tears down or fakes a bond. */
+/** The GAL pairing service reports existing bonds; it never tears down or fakes a bond. */
 internal class AapControlBluetooth(
     context: Context,
     private val send: (AapMessage, () -> Boolean) -> Unit,
     private val worker: ExecutorService = Executors.newSingleThreadExecutor { task -> Thread(task, "GalBluetooth") },
     private val handsFree: GalHandsFreeLink = GalHandsFreeLink(),
     private val lookup: (Bluetooth.BluetoothPairingRequest, String?) -> GalBluetoothPairing.Result = lookup@{ request, address ->
+        // A QF unit's phone link is a module of its own, not Android's Bluetooth. QF's Bluetooth app keeps its state in
+        // properties; "is.connect" is the hands-free link.
+        if (SystemProperties.get("persist.sys.is.ext.bt", "") == "true") {
+            val linked = SystemProperties.get("sys.qf.bt.is.connect", "") == "true"
+            return@lookup GalBluetoothPairing.moduleResponse(request.phoneAddress, request.pairingMethod, address,
+                local = SystemProperties.get("persist.sys.qf.bt.local.addr", ""),
+                open = SystemProperties.get("sys.qf.bt.is.open", "") == "true",
+                handsFreePhone = if (linked) SystemProperties.get("persist.sys.qf.bt.connect.addr", "") else null
+            ).also { AppLog.i("GAL Bluetooth pairing request: ${it.status} (the unit's module, hands-free $linked)") }
+        }
         if (!BluetoothHelper.canReadPairedDevices(context))
             return@lookup GalBluetoothPairing.Result(Common.MessageStatus.STATUS_BLUETOOTH_UNAVAILABLE)
         val adapter = BluetoothHelper.getBluetoothAdapter(context)

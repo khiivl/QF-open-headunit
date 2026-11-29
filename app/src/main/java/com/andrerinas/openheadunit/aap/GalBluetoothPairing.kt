@@ -27,4 +27,14 @@ internal object GalBluetoothPairing {
             Result(Common.MessageStatus.STATUS_SUCCESS, true)
         else Result(Common.MessageStatus.STATUS_BLUETOOTH_PAIRING_DELAYED)
     }
+
+    /**
+     * The same answer for a QF unit, whose phone link is a Bluetooth module of its own. [handsFreePhone] is the phone
+     * the module holds a hands-free link with, or null when it holds none.
+     */
+    fun moduleResponse(phone: String, method: Control.BluetoothPairingMethod, advertised: String?,
+                       local: String?, open: Boolean, handsFreePhone: String?): Result {
+        val linked = setOfNotNull(handsFreePhone?.takeIf(::validAddress))
+        return response(phone, method, advertised, local, open, linked, linked)
+    }
 }

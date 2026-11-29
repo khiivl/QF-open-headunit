@@ -30,9 +30,6 @@ object MicrophonePolicy {
     fun ownNoiseSuppressorAllowed(codos: Boolean, audioSource: Int): Boolean =
         !(codos && audioSource == android.media.MediaRecorder.AudioSource.VOICE_RECOGNITION)
 
-    /** CoD OS: no second capture in a live unit call (SIM or Bluetooth HFP, `sys.qf.call_state`); the capture reopens after. */
-    fun mustWaitForUnitCall(codos: Boolean, unitCallActive: Boolean): Boolean = codos && unitCallActive
-
     fun shouldCapture(headUnitMicEnabled: Boolean, recorderAvailable: Boolean): Boolean =
         declineReason(headUnitMicEnabled, recorderAvailable) == Decline.NONE
 

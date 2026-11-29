@@ -16,10 +16,4 @@ class MicrophonePolicyCodosTest {
     @Test fun otherBuildsKeepTheirNoiseSuppressorOnEverySource() {
         assertTrue(MicrophonePolicy.ownNoiseSuppressorAllowed(false, MediaRecorder.AudioSource.VOICE_RECOGNITION))
     }
-
-    @Test fun codosWaitsForAUnitCallOnly() {
-        assertTrue(MicrophonePolicy.mustWaitForUnitCall(true, true))
-        assertFalse(MicrophonePolicy.mustWaitForUnitCall(true, false))
-        assertFalse(MicrophonePolicy.mustWaitForUnitCall(false, true))
-    }
 }

@@ -286,7 +286,8 @@ class MicRecorder(
     fun start(): Int {
         // The poll-side policy may have accepted Open before this lifecycle job ran.
         if (!settings.useHeadUnitMicrophone) return ERROR_DISABLED
-        if (MicrophonePolicy.mustWaitForUnitCall(com.andrerinas.openheadunit.BuildConfig.CODOS, CallState.unitCallActive())) {
+        // No second capture beside the unit's own call, SIM or Bluetooth hands-free; the capture reopens after.
+        if (CallState.unitCallActive()) {
             AppLog.i("MicRecorder: a unit call is up (sys.qf.call_state); not opening a second capture")
             return ERROR_UNIT_CALL
         }

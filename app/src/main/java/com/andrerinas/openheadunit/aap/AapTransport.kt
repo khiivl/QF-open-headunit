@@ -233,28 +233,16 @@ class AapTransport(
     }
 
     internal fun startMediaRuntime(channel: Int, session: GalMediaSessions.Session) {
-        presentationController.start(channel, session.generation, session.runtime.withoutPhonePacing())
+        presentationController.start(channel, session.generation, session.runtime)
         if (Channel.isAudio(channel)) aapAudio.setPresentationGeneration(channel, session.generation)
         applyMediaResources(channel, session.runtime)
-    }
-
-    /**
-     * What the phone asks of the presentation, without its two ways of holding a picture or a sound back: the video
-     * timing window and audio/video sync. Each can delay a frame by up to a tenth of a second or more, and on a head
-     * unit the picture's answer to a touch comes first. Buffer limits and statistics requests still apply.
-     */
-    private fun GalRuntimeOptions.withoutPhonePacing(): GalRuntimeOptions {
-        if (videoTiming != null || avSync != null) {
-            AppLog.i("GAL: not applying the phone's pacing request (video window: ${videoTiming != null}, A/V sync: ${avSync != null})")
-        }
-        return copy(videoTiming = null, avSync = null)
     }
 
     internal fun applyMediaRuntime(channel: Int) {
         val session = mediaSessions.current(channel)
         val runtime = session?.takeIf { it.active }?.runtime ?: GalRuntimeOptions()
         if (session != null) {
-            if (session.active) presentationController.update(channel, session.generation, runtime.withoutPhonePacing())
+            if (session.active) presentationController.update(channel, session.generation, runtime)
             else {
                 presentationController.stop(channel, session.generation)
                 if (Channel.isAudio(channel)) aapAudio.setPresentationGeneration(channel, null)

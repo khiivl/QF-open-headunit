@@ -460,11 +460,12 @@ internal class AapControlService(
             ServiceDiscoveryResponse(context, aapAudio.sessionConfig, aapTransport, contract).also {
                 aapTransport.mediaSessions.advertise(contract.media, it.mediaOffer)
                 aapTransport.sensorSubscriptions.advertise(it.sensorTypes)
-                // A QF unit's Bluetooth is a module of its own, which these pairing replies know nothing about: there the
-                // phone's requests stay unanswered, as before.
-                val separateRadio = com.andrerinas.openheadunit.connection.zlinkcarplay.ZlinkScreenPolicy
-                    .getInstalledPackages(context).isNotEmpty()
-                aapTransport.bluetoothControl.advertise(it.bluetoothAddress.takeUnless { _ -> separateRadio })
+                // On a QF unit the phone's pairing requests are answered on a cable only, from the state of the unit's
+                // own Bluetooth module; a wireless session's stay unanswered, as before.
+                val silent = !com.andrerinas.openheadunit.App.provide(context).commManager.isUsbSession &&
+                    com.andrerinas.openheadunit.connection.zlinkcarplay.ZlinkScreenPolicy
+                        .getInstalledPackages(context).isNotEmpty()
+                aapTransport.bluetoothControl.advertise(it.bluetoothAddress.takeUnless { _ -> silent })
                 discoveryResponse = it
             }
         }

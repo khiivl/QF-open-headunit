@@ -29,8 +29,10 @@ object CallState {
      */
     fun isCallStarting(audioMode: Int): Boolean = audioMode == AudioManager.MODE_RINGTONE
 
-    /** The unit's own call state, written by the dialer for SIM and Bluetooth hands-free calls (`sys.qf.call_state`). False off CoD OS. */
+    /**
+     * A QF unit's own call state, written by its dialer for SIM and Bluetooth hands-free calls (`sys.qf.call_state`),
+     * on Android 10 and on CoD OS alike. Such a call leaves the audio mode alone. False on a unit without the property.
+     */
     fun unitCallActive(): Boolean =
-        com.andrerinas.openheadunit.BuildConfig.CODOS &&
-            com.andrerinas.openheadunit.utils.SystemProperties.getBoolean("sys.qf.call_state", false)
+        com.andrerinas.openheadunit.utils.SystemProperties.getBoolean("sys.qf.call_state", false)
 }
