@@ -402,13 +402,19 @@ class ZlinkCarPlayActivity : BaseActivity() {
     /** The one finger CarPlay is told about, or -1 when none is down. */
     private var touchPointer = -1
 
-    /** The picture fills the view, so a touch maps linearly onto the 1024x608 video plane. */
+    /**
+     * The picture fills the view, so a touch maps linearly onto the video plane. The plane is the size of the session's
+     * video (from its SPS, kept in [ZlinkVideoSink.cachedWidth]/[ZlinkVideoSink.cachedHeight]); 1024x608 only until the
+     * first SPS. A 1280x720 session (carOS K706) otherwise got every touch scaled by 0.8 towards the top left.
+     */
     private fun forwardTouch(viewW: Int, viewH: Int, e: MotionEvent) {
         if (viewW <= 0 || viewH <= 0) return
+        val planeW = ZlinkVideoSink.cachedWidth.takeIf { it > 0 } ?: videoW
+        val planeH = ZlinkVideoSink.cachedHeight.takeIf { it > 0 } ?: videoH
         fun at(index: Int) = com.andrerinas.openheadunit.input.RemoteTouchPolicy.Pointer(
             0,
-            (e.getX(index) * videoW / viewW).coerceIn(0f, videoW - 1f),
-            (e.getY(index) * videoH / viewH).coerceIn(0f, videoH - 1f)
+            (e.getX(index) * planeW / viewW).coerceIn(0f, planeW - 1f),
+            (e.getY(index) * planeH / viewH).coerceIn(0f, planeH - 1f)
         )
         if (e.actionMasked == MotionEvent.ACTION_DOWN) {
             // Each sample as the panel reports it, not once per display refresh, as for Android Auto.
