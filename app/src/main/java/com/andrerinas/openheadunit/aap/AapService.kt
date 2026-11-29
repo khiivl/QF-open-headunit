@@ -1229,6 +1229,21 @@ class AapService : Service() {
         }
     }
 
+    /** CoD OS: Z-Link's package changed (see ProjectionOwnership): arm the wireless mode when OHU now owns the projection, drop it when not. */
+    fun onProjectionOwnerChanged() {
+        if (!com.andrerinas.openheadunit.BuildConfig.CODOS) return
+        try {
+            if (com.andrerinas.openheadunit.connection.ProjectionOwnership.ohuOwns(this)) {
+                wifiLauncherManager.setActiveFromSettings(force = true)
+            } else {
+                wifiLauncherManager.stop()
+            }
+            com.andrerinas.openheadunit.input.BridgeVoiceKeyWatcher.sync(this)
+        } catch (e: Exception) {
+            AppLog.w("AapService: could not follow the projection owner change: ${e.message}")
+        }
+    }
+
     override fun onCreate() {
         super.onCreate()
         com.andrerinas.openheadunit.input.BridgeVoiceKeyWatcher.sync(this)

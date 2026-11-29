@@ -90,6 +90,11 @@ class BootCompleteReceiver : BroadcastReceiver() {
     // From API 31 a background start can be refused, and API 35 also sends the boot broadcasts
     // when a stopped app first starts, without the boot exemption. Log it rather than crash.
     private fun startService(context: Context, intent: Intent, trigger: String?): Boolean = try {
+        // CoD OS: while Z-Link owns the projection nothing here arms OHU (ProjectionOwnership).
+        if (!com.andrerinas.openheadunit.connection.ProjectionOwnership.ohuOwns(context)) {
+            AppLog.i("Boot auto-start: Z-Link owns the projection, not starting AapService (trigger=$trigger)")
+            return false
+        }
         ContextCompat.startForegroundService(context, intent)
         true
     } catch (e: IllegalStateException) {

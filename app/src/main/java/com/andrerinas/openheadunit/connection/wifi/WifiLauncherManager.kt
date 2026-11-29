@@ -101,6 +101,15 @@ open class WifiLauncherManager(val service: AapService) {
         if (active == newLauncher)
             throw IllegalArgumentException("newLauncher is already active")
 
+        // CoD OS: while Z-Link owns the projection, no wireless mode is armed (no RFCOMM / HFP servers, no AP lookup); a projection the
+        // person asked for by hand is still allowed. See ProjectionOwnership.
+        if (com.andrerinas.openheadunit.BuildConfig.CODOS && !userRequested &&
+            !com.andrerinas.openheadunit.connection.ProjectionOwnership.ohuOwns(service)) {
+            AppLog.i("WifiLauncherManager: Z-Link owns the projection; not arming ${newLauncher.mode}.")
+            stop()
+            return
+        }
+
         // Informational rather than debug: this refusal is why a documented re-arm could do
         // nothing at all, and a reporter's log is at INFO.
         if (WifiLauncherRestartPolicy.refusesRestart(
