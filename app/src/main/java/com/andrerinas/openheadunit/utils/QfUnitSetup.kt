@@ -69,6 +69,9 @@ object QfUnitSetup {
         val hardwareComposer: Boolean,
         val hideStatusBarButtons: Boolean,
         val screenFastRefresh: Boolean,
+        val wdspRingtone: Boolean,
+        val ringtonePreviousPhone: String,
+        val ringtonePreviousSystem: String,
     )
 
     fun beforeReset(context: Context): BeforeReset {
@@ -81,6 +84,9 @@ object QfUnitSetup {
             hardwareComposer = settings.hardwareComposer,
             hideStatusBarButtons = settings.hideStatusBarButtons,
             screenFastRefresh = settings.screenFastRefresh,
+            wdspRingtone = settings.wdspRingtone,
+            ringtonePreviousPhone = settings.ringtonePreviousPhone,
+            ringtonePreviousSystem = settings.ringtonePreviousSystem,
         )
     }
 
@@ -100,6 +106,10 @@ object QfUnitSetup {
         settings.hideStatusBarButtons = before.hideStatusBarButtons
         // The screen keeps its rate over a reset too.
         settings.screenFastRefresh = before.screenFastRefresh
+        // And the unit keeps its ringtone, with what there is to go back to.
+        settings.wdspRingtone = before.wdspRingtone
+        settings.ringtonePreviousPhone = before.ringtonePreviousPhone
+        settings.ringtonePreviousSystem = before.ringtonePreviousSystem
         val panel = DisplayMetrics()
         val displays = app.getSystemService(Context.DISPLAY_SERVICE) as DisplayManager
         @Suppress("DEPRECATION")

@@ -309,6 +309,25 @@ class SettingsFragment : Fragment() {
             revert = { com.andrerinas.openheadunit.utils.HardwareComposer.apply(app, false) })
     }
 
+    private fun setWdspRingtone(on: Boolean) {
+        val app = requireContext().applicationContext
+        viewLifecycleOwner.lifecycleScope.launch {
+            val ringtone = com.andrerinas.openheadunit.utils.QfRingtone
+            val message = when (ringtone.set(app, on)) {
+                com.andrerinas.openheadunit.utils.QfRingtone.Result.DONE -> {
+                    settings.wdspRingtone = on
+                    null
+                }
+                com.andrerinas.openheadunit.utils.QfRingtone.Result.NOT_AUDIO -> R.string.wdsp_ringtone_not_audio
+                com.andrerinas.openheadunit.utils.QfRingtone.Result.NO_ROOT -> R.string.wdsp_ringtone_no_root
+                com.andrerinas.openheadunit.utils.QfRingtone.Result.FAILED -> R.string.wdsp_ringtone_failed
+            }
+            if (!isAdded) return@launch
+            message?.let { ToastUtils.showToast(app, it, Toast.LENGTH_LONG, force = true) }
+            updateSettingsList()
+        }
+    }
+
     private fun tryFastRefresh() {
         val app = requireContext().applicationContext
         val refresh = com.andrerinas.openheadunit.utils.ScreenRefresh
@@ -2179,6 +2198,19 @@ class SettingsFragment : Fragment() {
 
         // --- Audio Settings ---
         items.add(SettingItem.CategoryHeader("audio", R.string.category_audio))
+
+        if (com.andrerinas.openheadunit.utils.QfRingtone.isSupported(requireContext())) {
+            items.add(SettingItem.ToggleSettingEntry(
+                stableId = "wdspRingtone",
+                nameResId = R.string.wdsp_ringtone,
+                descriptionResId = R.string.wdsp_ringtone_summary,
+                helpResId = R.string.wdsp_ringtone_help,
+                isChecked = settings.wdspRingtone,
+                searchKeywords = "ringtone ring phone call sound wdsp",
+                // Takes effect at once, not on Save: it changes the unit, not this app.
+                onCheckedChanged = { isChecked -> setWdspRingtone(isChecked) }
+            ))
+        }
 
         items.add(SettingItem.ToggleSettingEntry(
             stableId = "enableAudioSink",

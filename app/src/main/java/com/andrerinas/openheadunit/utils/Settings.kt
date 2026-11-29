@@ -1388,6 +1388,21 @@ class Settings(private val context: Context) {
         get() = prefs.getBoolean("screen-fast-refresh", false)
         set(value) { prefs.edit().putBoolean("screen-fast-refresh", value).apply() }
 
+    // The wDSP ringtone in place of the unit's own (see QfRingtone). Off by default.
+    var wdspRingtone: Boolean
+        get() = prefs.getBoolean("wdsp-ringtone", false)
+        set(value) { prefs.edit().putBoolean("wdsp-ringtone", value).apply() }
+
+    /** What the phone app's ringtone setting held before; empty when it was not set. */
+    var ringtonePreviousPhone: String
+        get() = prefs.getString("ringtone-previous-phone", "") ?: ""
+        set(value) { prefs.edit().putString("ringtone-previous-phone", value).apply() }
+
+    /** Android's default ringtone before; empty when it was not set. */
+    var ringtonePreviousSystem: String
+        get() = prefs.getString("ringtone-previous-system", "") ?: ""
+        set(value) { prefs.edit().putString("ringtone-previous-system", value).apply() }
+
     // Set while the screen is being switched at a start; found set at the next one, that switch never finished. Written
     // at once: the unit may be powered off right after.
     var screenRefreshSwitching: Boolean
