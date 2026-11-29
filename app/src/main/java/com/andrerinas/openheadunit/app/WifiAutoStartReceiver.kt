@@ -40,6 +40,8 @@ class WifiAutoStartReceiver : BroadcastReceiver() {
 
     companion object {
         fun checkAndStart(context: Context) {
+            // CoD OS: while Z-Link owns the projection a Wi-Fi event does not arm OHU (ProjectionOwnership).
+            if (!com.andrerinas.openheadunit.connection.ProjectionOwnership.ohuOwns(context)) return
             // Read settings from device-protected storage for maximum reliability
             if (!Settings.isAutoStartOnWifiEnabled(context)) return
             val targetSsid = Settings.getAutoStartWifiSsid(context).removeSurrounding("\"")

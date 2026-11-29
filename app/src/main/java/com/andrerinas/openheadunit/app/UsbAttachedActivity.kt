@@ -95,6 +95,13 @@ class UsbAttachedActivity : Activity() {
             return
         }
 
+        // CoD OS: while Z-Link owns the projection a phone on the cable is Z-Link's, not OHU's (ProjectionOwnership).
+        if (!com.andrerinas.openheadunit.connection.ProjectionOwnership.ohuOwns(this)) {
+            AppLog.i("UsbAttachedActivity: Z-Link owns the projection; leaving the USB device alone.")
+            finish()
+            return
+        }
+
         val isLocked = Build.VERSION.SDK_INT >= Build.VERSION_CODES.N &&
                       !(getSystemService(Context.USER_SERVICE) as UserManager).isUserUnlocked
 

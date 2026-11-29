@@ -16,6 +16,8 @@ class AutoStartReceiver : BroadcastReceiver() {
 
     override fun onReceive(context: Context, intent: Intent) {
         val action = intent.action
+        // CoD OS: while Z-Link owns the projection a Bluetooth event does not arm OHU (ProjectionOwnership).
+        if (!com.andrerinas.openheadunit.connection.ProjectionOwnership.ohuOwns(context)) return
         // Use device-protected storage so the BT MACs are readable during locked boot
         val targetMacs = Settings.getAutoStartBtMacs(context)
 

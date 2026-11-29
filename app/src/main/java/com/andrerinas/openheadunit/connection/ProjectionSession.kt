@@ -145,20 +145,10 @@ object ProjectionSessionPublisher {
         mayAnnounce = { guard() }
     )
 
-    /** Reads the two facts of [ProjectionSessionPolicy.mayAnnounce] from the system; a failed read counts as «not announcing». */
+    /** Whether OHU may announce: the one ownership rule ([ProjectionOwnership.ohuOwns]); a missing context counts as «not announcing». */
     private fun guard(): Boolean {
         val ctx = appContext ?: return false
-        return try {
-            val selection = AndroidSettings.Global.getString(ctx.contentResolver, ProjectionSessionPolicy.SELECTION_KEY)
-            val zlink = try {
-                ctx.packageManager.getApplicationEnabledSetting(ProjectionSessionPolicy.ZLINK_PACKAGE)
-            } catch (_: IllegalArgumentException) {
-                null // not installed
-            }
-            ProjectionSessionPolicy.mayAnnounce(selection, zlink)
-        } catch (t: Throwable) {
-            false
-        }
+        return ProjectionOwnership.ohuOwns(ctx)
     }
 
     /** Called from the one state setter of [CommManager]; every transition passes through it. */

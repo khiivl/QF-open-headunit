@@ -152,7 +152,7 @@ object BridgeVoiceKeyWatcher {
         val sessionNeeded = !BuildConfig.CODOS ||
             com.andrerinas.openheadunit.connection.ProjectionSessionPublisher.sessionUp ||
             com.andrerinas.openheadunit.connection.zlinkcarplay.ZlinkHub.hasActiveSession
-        val wanted = sessionNeeded && Settings(app).voiceKeyFromBridge && ZlinkScreenPolicy.getInstalledPackages(app).isNotEmpty()
+        val wanted = sessionNeeded && com.andrerinas.openheadunit.connection.ProjectionOwnership.ohuOwns(app) && Settings(app).voiceKeyFromBridge && ZlinkScreenPolicy.getInstalledPackages(app).isNotEmpty()
         if (!wanted) { stop(); return }
         if (job?.isActive == true) return
         job = CoroutineScope(Dispatchers.IO + SupervisorJob()).launch { run(app) }

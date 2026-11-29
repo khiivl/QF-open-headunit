@@ -51,6 +51,8 @@ class App : Application(), Application.ActivityLifecycleCallbacks {
         registerActivityLifecycleCallbacks(this)
         // CoD OS measuring aid: idle until a shell broadcasts com.andrerinas.openheadunit.PROFILE (needs the DUMP permission).
         com.andrerinas.openheadunit.utils.IdleProfiler.register(this)
+        // CoD OS: arm or disarm OHU when Z-Link's package changes (an event, no poll).
+        com.andrerinas.openheadunit.connection.ProjectionOwnership.watchZlinkPackage(this)
 
         try {
             val packageReceiver = object : BroadcastReceiver() {
