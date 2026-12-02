@@ -36,6 +36,13 @@ object SettingsProfilePolicy {
         // Test tools that can only degrade the picture
         "debugVideoFaultInjection", "debugVideoFaultRate", "debugVideoFaultBudget", "debugVideoFeedHold",
         "debugForceMemoryProfile",
+        // Nothing here is meant for this unit: other makes' head unit tweaks (Adayo, Haval), the windshield HUD flip, the
+        // scaling fix for old SurfaceView devices, the rest of the WiFi Direct transport (Native Android Auto runs over the
+        // hotspot), and the check for the upstream project's releases. The code stays, the rows are hidden and the values
+        // are pinned off by QfUnitSetup.pin, so it can be brought back.
+        "deviceSpecificSettings", "hudMirroring", "forcedScale", "check_for_updates",
+        "wifiDirectBand", "autoRestartWifiWhenP2pStuck", "wifiDirectNewIdentity", "wifiDirectLastNetwork",
+        "wifiDirectGroupIdentity",
     )
 
     /**

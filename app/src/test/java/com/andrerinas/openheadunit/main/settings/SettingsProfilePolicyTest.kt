@@ -72,10 +72,21 @@ class SettingsProfilePolicyTest {
         for (mode in listOf(true, false)) {
             val hidden = SettingsProfilePolicy.hiddenIds(zlinkUnit = true, carPlayMode = mode)
             for (id in listOf("appLanguage", "hotspotNameAndPassword", "projectionMode", "autoReconnectOnAccOn",
-                "screenOrientation", "hudMirroring", "enableCarLauncher", "exportSettings", "logLevel")) {
+                "screenOrientation", "enableCarLauncher", "exportSettings", "logLevel")) {
                 assertFalse("$id must show in carPlayMode=$mode", id in hidden)
             }
         }
+    }
+
+    @Test fun settingsThatDoNotApplyToTheUnitAreHiddenInEveryMode() {
+        for (mode in listOf(true, false)) {
+            val hidden = SettingsProfilePolicy.hiddenIds(zlinkUnit = true, carPlayMode = mode)
+            for (id in listOf("deviceSpecificSettings", "hudMirroring", "forcedScale", "check_for_updates", "wifiDirectBand",
+                "autoRestartWifiWhenP2pStuck", "wifiDirectNewIdentity", "wifiDirectLastNetwork", "wifiDirectGroupIdentity")) {
+                assertTrue("$id must be hidden in carPlayMode=$mode", id in hidden)
+            }
+        }
+        assertTrue(SettingsProfilePolicy.hiddenIds(zlinkUnit = false).isEmpty())
     }
 
     @Test fun codosHidesTheChoiceOfConnectionTypes() {

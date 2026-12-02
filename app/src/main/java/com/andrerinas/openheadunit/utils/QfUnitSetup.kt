@@ -56,6 +56,12 @@ object QfUnitSetup {
             if (settings.nativeApStrategy != NativeStrategy.HOTSPOT) {
                 settings.nativeApStrategy = NativeStrategy.HOTSPOT
             }
+            // The rows for these are hidden (SettingsProfilePolicy): they mean nothing on this unit, so they are held off.
+            if (settings.hudMirroring) settings.hudMirroring = false
+            if (settings.forcedScale) settings.forcedScale = false
+            if (settings.autoRestartWifiWhenP2pStuck) settings.autoRestartWifiWhenP2pStuck = false
+            val deviceSpecific = com.andrerinas.openheadunit.device.DeviceSpecificHeadUnitSettings(context)
+            if (deviceSpecific.modelKey != "none") deviceSpecific.modelKey = "none"
         }
     }
 
