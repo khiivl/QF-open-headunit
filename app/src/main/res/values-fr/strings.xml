@@ -35,32 +35,6 @@
     <string name="onb_connection_cable_detail">Le téléphone est branché directement à l\'autoradio avec un câble USB. Les options sans fil sont masquées.</string>
     <string name="onb_connection_adapter_detail">Un adaptateur USB relie le câble à une liaison sans fil. Les options sans fil sont affichées.</string>
     <string name="onb_connection_wifi_detail">Le téléphone se connecte en Wi-Fi.</string>
-    <string name="onb_video_title">Test vidéo</string>
-    <string name="onb_video_help">L\'app lit quelques courts clips avec le décodeur et le moteur de rendu qu\'elle va utiliser. Cela montre ce que cet appareil lit vraiment, au lieu de faire confiance à ce qu\'il annonce.</string>
-    <string name="onb_video_preparing">Préparation du test...</string>
-    <string name="onb_video_running">Test de %1$s sur %2$s...</string>
-    <string name="onb_video_idle">Le test n\'a pas été exécuté.</string>
-    <string name="onb_video_note_h265_failed">H.265 n\'est pas passé, le test recommande donc H.264.</string>
-    <string name="onb_video_note_resolution_capped">L\'écran demande plus que ce que cet appareil décode, le test limite donc la résolution à %1$s.</string>
-    <string name="onb_video_note_renderer_changed">%1$s n\'a pas affiché l\'image, le test recommande donc %2$s.</string>
-    <string name="onb_video_note_high_res_unverified">H.265 a fonctionné en 1080p. La résolution supérieure de l\'écran n\'a pas été testée.</string>
-    <string name="onb_video_note_unverified">Le décodeur a produit des images, mais cette version d\'Android ne permet pas de les relire, le test n\'a donc pas pu les vérifier.</string>
-    <string name="onb_video_note_not_tested">Rien n\'a réussi, les réglages actuels restent inchangés.</string>
-    <string name="onb_video_summary_pass">Cet autoradio lit le %1$s en %2$s</string>
-    <string name="onb_video_summary_none">Aucun clip ne s\'est lu correctement</string>
-    <string name="onb_video_frames">%1$d images sur %2$d</string>
-    <string name="onb_video_row_ok">Lu correctement</string>
-    <string name="onb_video_row_no_picture">Pas d\'image</string>
-    <string name="onb_video_row_decoder">Le décodeur a échoué</string>
-    <string name="onb_video_row_few_frames">Des images ont manqué</string>
-    <string name="onb_video_row_bad_picture">L\'image était incorrecte</string>
-    <string name="onb_video_row_unverified">Lu, impossible à vérifier</string>
-    <string name="onb_video_summary_view_mode">Mode de vue: %1$s</string>
-    <string name="onb_video_apply">Appliquer les réglages recommandés</string>
-    <string name="onb_video_run">Lancer le test</string>
-    <string name="onb_video_again">Relancer le test</string>
-    <string name="onb_video_skip">Ignorer le test</string>
-    <string name="onb_video_error">Le test n\'a pas pu s\'exécuter : %1$s</string>
     <string name="onb_display_title">Affichage</string>
     <!-- %1$d width, %2$d height, %3$d dpi, %4$s codec -->
     <string name="onb_display_detected">Écran détecté : %1$d x %2$d px, %3$d dpi, matériel %4$s.</string>
@@ -1964,10 +1938,6 @@
     <string name="touch_send_rate_help">À quelle fréquence le mouvement de votre doigt est envoyé au téléphone. La fréquence de la dalle envoie chaque échantillon tel que l\'écran tactile le rapporte : c\'est la plus réactive, mais le défilement peut saccader lorsque cette fréquence ne correspond pas aux 60 images par seconde de l\'image. L\'interpolation à 120 Hz et 60 Hz envoie des positions régulièrement espacées calculées entre les échantillons, ce qui rend le défilement plus fluide avec environ 13 ms de retard en plus par rapport au doigt.</string>
     <string name="touch_send_rate_panel">Fréquence de la dalle</string>
     <string name="touch_send_rate_resampled">Interpolé %1$d Hz</string>
-    <string name="hardware_composer_summary">Composer l\'image avec le matériel d\'affichage plutôt qu\'avec le GPU.</string>
-    <string name="hardware_composer_help">Les unités QF démarrent avec le Hardware Composer désactivé. Si cette option est activée, Open Headunit l\'active, puis à nouveau après chaque démarrage, afin que la vidéo puisse utiliser une superposition d\'affichage. En cas de scintillement, de mauvaises couleurs ou d\'écran noir, désactivez-la ou redémarrez. Nécessite root ou ADB.</string>
-    <string name="touch_override_summary">Accélérer les rapports de la dalle tactile (environ 175 Hz au lieu de 95).</string>
-    <string name="touch_override_help">Modifie un paramètre du contrôleur tactile Goodix via son pilote, puis à nouveau après chaque démarrage. Le délai d\'interpolation suit de lui-même la fréquence plus élevée. Si le tactile réagit mal, désactivez cette option ou redémarrez. Nécessite root ou un ADB exécuté en root.</string>
     <string name="debug_root_only_summary">Lorsque root est accordé, exécuter toutes les commandes shell via root et jamais via ADB.</string>
     <string name="debug_root_only_description">Lorsque root est accordé, ADB n’est utilisé nulle part. Sans root, ADB sert de solution de repli. L’activer demande root, ce qui est aussi la manière de l’accorder tant qu’ADB est disponible. Si root a été refusé et que votre gestionnaire root s’en souvient, la demande ne revient pas tant que vous ne la modifiez pas là-bas.</string>
 </resources>

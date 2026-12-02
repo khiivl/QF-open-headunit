@@ -74,16 +74,8 @@ object SettingsProfilePolicy {
         "autoStartSettings", "autoConnectSettings",
         // The debug switch that forces every shell command through root: there is no root on CoD OS (uid 1000 shell instead).
         "rootOnlyDebug",
-        // One place per function: the hardware composer is switched in CarSettings, not here.
-        "hardwareComposer",
-        // Same for the touch panel report rate: one writer, the system trial.
-        "touchPanelOverride",
         // The access point is the system's on CoD OS: this app never switches it on (HotspotManager.setHotspotEnabled).
         "autoEnableHotspot",
-        // The fade between apps and the hidden status bar buttons are system overlays installed as Magisk modules (root): not on CoD OS.
-        "appFade", "hideStatusBarButtons",
-        // The 90 Hz screen is a kernel panel-driver write (root); the display timing is the system's (cod/DISPLAY_RATE_SYSTEM_DESIGN.md).
-        "screenFastRefresh",
     )
 
     /** Settings that only mean something to CarPlay (zLink's own screens). */

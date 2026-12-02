@@ -1374,7 +1374,6 @@ class MainActivity : BaseActivity() {
 
     override fun onResume() {
         super.onResume()
-        com.andrerinas.openheadunit.utils.AppFadeOverlay.fadeHome(this)
         SettingsActivity.onMainScreenResumed()
         val imm = getSystemService(Context.INPUT_METHOD_SERVICE) as? android.view.inputmethod.InputMethodManager
         window.peekDecorView()?.let { v ->
@@ -1658,6 +1657,13 @@ class MainActivity : BaseActivity() {
         shellCheck = lifecycleScope.launch {
             if (com.andrerinas.openheadunit.connection.zlinkcarplay.ZlinkScreenPolicy
                     .getInstalledPackages(this@MainActivity).isEmpty()) return@launch
+            // A welcome wizard that is about to open asks for root itself, at its system step. Asked for here too, the su
+            // manager's prompt is raised under it and closed as the wizard comes to the front, so the first request is lost.
+            if (Settings(this@MainActivity).onboardingVersion < OnboardingActivity.CURRENT_ONBOARDING_VERSION &&
+                !OnboardingActivity.deferredThisSession) {
+                AppLog.i("MainActivity: the welcome wizard is pending, root is asked for there")
+                return@launch
+            }
             // With root as the chosen way in, it is asked for here (once per start); set to ADB, nothing is.
             OemAppManager.requestRootIfNotGranted(applicationContext)
             // Root granted, or ADB listening, is enough. ADB may not be up for the first seconds of a boot, so it is asked a

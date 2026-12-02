@@ -35,32 +35,6 @@
     <string name="onb_connection_cable_detail">โทรศัพท์เสียบเข้ากับเฮดยูนิตโดยตรงด้วยสาย USB ตัวเลือกไร้สายจะถูกซ่อนไว้</string>
     <string name="onb_connection_adapter_detail">ดองเกิล USB เชื่อมต่อสายเข้ากับลิงก์ไร้สาย ตัวเลือกไร้สายจะแสดงขึ้น</string>
     <string name="onb_connection_wifi_detail">โทรศัพท์เชื่อมต่อผ่าน Wi-Fi</string>
-    <string name="onb_video_title">ทดสอบวิดีโอ</string>
-    <string name="onb_video_help">แอปจะเล่นคลิปสั้น ๆ ผ่านตัวถอดรหัสและตัวแสดงผลที่กำลังจะใช้ เพื่อให้เห็นว่าอุปกรณ์นี้เล่นได้จริงอะไร แทนที่จะเชื่อสิ่งที่มันอ้าง</string>
-    <string name="onb_video_preparing">กำลังเตรียมการทดสอบ...</string>
-    <string name="onb_video_running">กำลังทดสอบ %1$s บน %2$s...</string>
-    <string name="onb_video_idle">ยังไม่ได้รันการทดสอบ</string>
-    <string name="onb_video_note_h265_failed">H.265 ไม่ผ่าน จึงแนะนำ H.264</string>
-    <string name="onb_video_note_resolution_capped">หน้าจอเรียกความละเอียดสูงกว่าที่อุปกรณ์นี้ถอดรหัสได้ การทดสอบจึงจำกัดที่ %1$s</string>
-    <string name="onb_video_note_renderer_changed">%1$s ไม่ได้วาดภาพ การทดสอบจึงแนะนำ %2$s</string>
-    <string name="onb_video_note_high_res_unverified">H.265 ทำงานที่ 1080p ความละเอียดที่สูงกว่าของหน้าจอยังไม่ได้ทดสอบ</string>
-    <string name="onb_video_note_unverified">ตัวถอดรหัสสร้างเฟรมแล้ว แต่ Android เวอร์ชันนี้อ่านภาพกลับไม่ได้ การทดสอบจึงตรวจสอบไม่ได้</string>
-    <string name="onb_video_note_not_tested">ไม่มีอะไรผ่าน การตั้งค่าปัจจุบันจึงไม่เปลี่ยน</string>
-    <string name="onb_video_summary_pass">เครื่องนี้เล่น %1$s ที่ %2$s ได้</string>
-    <string name="onb_video_summary_none">ไม่มีคลิปใดเล่นได้ปกติ</string>
-    <string name="onb_video_frames">%1$d จาก %2$d เฟรม</string>
-    <string name="onb_video_row_ok">เล่นได้ปกติ</string>
-    <string name="onb_video_row_no_picture">ไม่มีภาพ</string>
-    <string name="onb_video_row_decoder">ตัวถอดรหัสล้มเหลว</string>
-    <string name="onb_video_row_few_frames">เฟรมหายไป</string>
-    <string name="onb_video_row_bad_picture">ภาพออกมาผิด</string>
-    <string name="onb_video_row_unverified">เล่นแล้ว ตรวจสอบไม่ได้</string>
-    <string name="onb_video_summary_view_mode">โหมดมุมมอง: %1$s</string>
-    <string name="onb_video_apply">ใช้การตั้งค่าที่แนะนำ</string>
-    <string name="onb_video_run">เริ่มทดสอบ</string>
-    <string name="onb_video_again">ทดสอบอีกครั้ง</string>
-    <string name="onb_video_skip">ข้ามการทดสอบ</string>
-    <string name="onb_video_error">ไม่สามารถรันการทดสอบได้: %1$s</string>
     <string name="onb_display_title">การแสดงผล</string>
     <!-- %1$d width, %2$d height, %3$d dpi, %4$s codec -->
     <string name="onb_display_detected">แผงที่ตรวจพบ: %1$d x %2$d px, %3$d dpi, ฮาร์ดแวร์ %4$s</string>
@@ -1972,10 +1946,6 @@
     <string name="touch_send_rate_help">ความถี่ในการส่งการเคลื่อนไหวของนิ้วไปยังโทรศัพท์ อัตราของพาเนลจะส่งทุกตัวอย่างตามที่หน้าจอสัมผัสรายงาน ซึ่งเร็วที่สุด แต่การเลื่อนอาจกระตุกเมื่ออัตรานี้ไม่สอดคล้องกับภาพที่ 60 เฟรมต่อวินาที แบบอินเทอร์โพเลต 120 Hz และ 60 Hz จะส่งตำแหน่งที่มีระยะห่างเท่ากันซึ่งคำนวณขึ้นระหว่างตัวอย่าง ทำให้เลื่อนได้ลื่นขึ้นและตามหลังนิ้วมากขึ้นราว 13 ms</string>
     <string name="touch_send_rate_panel">อัตราของพาเนล</string>
     <string name="touch_send_rate_resampled">อินเทอร์โพเลต %1$d Hz</string>
-    <string name="hardware_composer_summary">ประมวลผลภาพด้วยฮาร์ดแวร์จอแสดงผลแทน GPU</string>
-    <string name="hardware_composer_help">เครื่อง QF จะเริ่มต้นโดยปิด Hardware Composer ไว้ เมื่อเปิดตัวเลือกนี้ Open Headunit จะเปิดใช้งานให้ และเปิดซ้ำหลังเริ่มทำงานทุกครั้ง เพื่อให้งานวิดีโอใช้การซ้อนทับจอแสดงผลได้ หากพบภาพกะพริบ สีเพี้ยน หรือจอดำ ให้ปิดตัวเลือกนี้หรือรีบูตเครื่อง ต้องใช้ root หรือ ADB</string>
-    <string name="touch_override_summary">ทำให้พาเนลสัมผัสรายงานผลเร็วขึ้น (ประมาณ 175 Hz แทน 95)</string>
-    <string name="touch_override_help">เปลี่ยนการตั้งค่าหนึ่งอย่างในตัวควบคุมสัมผัส Goodix ผ่านไดรเวอร์ และตั้งซ้ำหลังเริ่มทำงานทุกครั้ง ความหน่วงของการอินเทอร์โพเลตจะปรับตามอัตราที่เร็วขึ้นเองโดยอัตโนมัติ หากการสัมผัสทำงานผิดปกติ ให้ปิดตัวเลือกนี้หรือรีบูตเครื่อง ต้องใช้ root หรือ ADB ที่ทำงานด้วยสิทธิ์ root</string>
     <string name="debug_root_only_summary">เมื่อได้รับสิทธิ์ root แล้ว ให้รันคำสั่งเชลล์ทั้งหมดผ่าน root และไม่ผ่าน ADB เลย</string>
     <string name="debug_root_only_description">เมื่อได้รับสิทธิ์ root แล้ว จะไม่ใช้ ADB ที่ใดเลย หากไม่มี root จะใช้ ADB เป็นตัวสำรอง การเปิดจะขอสิทธิ์ root ซึ่งเป็นวิธีให้สิทธิ์ root ขณะที่ ADB ยังใช้งานได้ หากปฏิเสธ root และตัวจัดการ root จำไว้ คำขอจะไม่กลับมาจนกว่าคุณจะเปลี่ยนที่นั่น</string>
 </resources>

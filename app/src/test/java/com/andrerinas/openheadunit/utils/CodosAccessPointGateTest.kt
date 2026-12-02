@@ -40,13 +40,6 @@ class CodosAccessPointGateTest {
         gateBefore("utils/WifiStackRecovery.kt", "suspend fun restartWifi(", "P2pStackWedgePolicy.RESTART_COMMAND")
     }
 
-    @Test fun theMagiskOverlaysAreNotInstalledInCodos() {
-        gateBefore("utils/AppFadeOverlay.kt", "fun applyAtStart(", "enable(app)")
-        gateBefore("utils/StatusBarButtons.kt", "fun applyAtStart(", "hide(app)")
-        gateBefore("utils/ScreenRefresh.kt", "fun applyAtStart(", "Settings(app)")
-        gateBefore("utils/ScreenRefresh.kt", "suspend fun set(", "switch(app")
-    }
-
     @Test fun theVoiceKeyLogIsFollowedOnlyWhileASessionIsUpInCodos() {
         val text = File(root, "input/BridgeVoiceKeyWatcher.kt").readText().replace("\r\n", "\n")
         val sync = text.substring(text.indexOf("fun sync("))

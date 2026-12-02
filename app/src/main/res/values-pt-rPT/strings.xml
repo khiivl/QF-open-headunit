@@ -36,32 +36,6 @@
     <string name="onb_connection_cable_detail">Telemóvel ligado diretamente à unidade com um cabo USB. As opções sem fios ficam ocultas.</string>
     <string name="onb_connection_adapter_detail">Um adaptador USB faz a ponte do cabo para uma ligação sem fios. As opções sem fios são apresentadas.</string>
     <string name="onb_connection_wifi_detail">O telemóvel liga-se por Wi-Fi.</string>
-    <string name="onb_video_title">Teste de vídeo</string>
-    <string name="onb_video_help">A app reproduz alguns clipes curtos com o descodificador e o renderizador que vai usar. Assim vê o que esta unidade reproduz realmente, em vez de confiar no que declara.</string>
-    <string name="onb_video_preparing">Preparando o teste...</string>
-    <string name="onb_video_running">A testar %1$s em %2$s...</string>
-    <string name="onb_video_idle">O teste não foi executado.</string>
-    <string name="onb_video_note_h265_failed">O H.265 não funcionou, por isso o teste recomenda H.264.</string>
-    <string name="onb_video_note_resolution_capped">O painel pede mais do que esta unidade descodifica, por isso o teste limita a resolução a %1$s.</string>
-    <string name="onb_video_note_renderer_changed">%1$s não desenhou a imagem, por isso o teste recomenda %2$s.</string>
-    <string name="onb_video_note_high_res_unverified">O H.265 funcionou em 1080p. A resolução superior do painel não foi testada.</string>
-    <string name="onb_video_note_unverified">O descodificador produziu fotogramas, mas esta versão do Android não permite ler a imagem de volta, por isso o teste não os pôde verificar.</string>
-    <string name="onb_video_note_not_tested">Nada passou, por isso as definições atuais mantêm-se.</string>
-    <string name="onb_video_summary_pass">Este autorrádio reproduz %1$s em %2$s</string>
-    <string name="onb_video_summary_none">Nenhum clip foi reproduzido corretamente</string>
-    <string name="onb_video_frames">%1$d de %2$d fotogramas</string>
-    <string name="onb_video_row_ok">Reproduzido corretamente</string>
-    <string name="onb_video_row_no_picture">Sem imagem</string>
-    <string name="onb_video_row_decoder">O descodificador falhou</string>
-    <string name="onb_video_row_few_frames">Perderam-se fotogramas</string>
-    <string name="onb_video_row_bad_picture">A imagem saiu errada</string>
-    <string name="onb_video_row_unverified">Reproduzido, não foi possível verificar</string>
-    <string name="onb_video_summary_view_mode">Modo de visualização: %1$s</string>
-    <string name="onb_video_apply">Aplicar as definições recomendadas</string>
-    <string name="onb_video_run">Executar o teste</string>
-    <string name="onb_video_again">Executar o teste novamente</string>
-    <string name="onb_video_skip">Ignorar o teste</string>
-    <string name="onb_video_error">Não foi possível executar o teste: %1$s</string>
     <string name="onb_display_title">Ecrã</string>
     <!-- %1$d width, %2$d height, %3$d dpi, %4$s codec -->
     <string name="onb_display_detected">Painel detetado: %1$d x %2$d px, %3$d dpi, hardware %4$s.</string>
@@ -1971,10 +1945,6 @@
     <string name="touch_send_rate_help">Com que frequência o movimento do seu dedo é enviado para o telemóvel. A taxa do painel envia cada amostra tal como o ecrã tátil a comunica: é a mais rápida, mas o deslocamento pode engasgar quando essa taxa não encaixa nas 60 imagens por segundo da imagem. Os 120 Hz e 60 Hz interpolados enviam posições espaçadas de forma uniforme calculadas entre as amostras, o que torna o deslocamento mais fluido e acompanha o dedo com mais cerca de 13 ms de atraso.</string>
     <string name="touch_send_rate_panel">Taxa do painel</string>
     <string name="touch_send_rate_resampled">Interpolado %1$d Hz</string>
-    <string name="hardware_composer_summary">Compor a imagem com o hardware de ecrã em vez da GPU.</string>
-    <string name="hardware_composer_help">As unidades QF iniciam com o Hardware Composer desativado. Com isto ativado, o Open Headunit ativa-o, e novamente após cada início, para que o vídeo possa usar uma sobreposição de ecrã. Se vir cintilação, cores erradas ou um ecrã preto, desative ou reinicie. Requer root ou ADB.</string>
-    <string name="touch_override_summary">Fazer o ecrã tátil reportar mais depressa (cerca de 175 Hz em vez de 95).</string>
-    <string name="touch_override_help">Altera uma definição no controlador tátil Goodix através do respetivo controlador, e novamente após cada início. O atraso de interpolação acompanha a taxa mais rápida por si só. Se o toque se comportar mal, desative isto ou reinicie. Requer root, ou um ADB que corra como root.</string>
     <string name="debug_root_only_summary">Com root concedido, executar todos os comandos de shell por root e nunca por ADB.</string>
     <string name="debug_root_only_description">Com root concedido, o ADB não é usado em lado nenhum. Sem root, o ADB é a alternativa. Ativar pede root, que também é a forma de o conceder enquanto o ADB está disponível. Se o root foi negado e o seu gestor de root se lembra disso, o pedido não volta até alterar lá.</string>
 </resources>

@@ -630,8 +630,9 @@ class Settings(private val context: Context) {
                 prefs.edit().putInt("fullscreen-mode", migrated.value).apply()
                 return migrated
             }
-            val value = prefs.getInt("fullscreen-mode", FullscreenMode.IMMERSIVE.value)
-            return FullscreenMode.fromInt(value) ?: FullscreenMode.IMMERSIVE
+            // The status bar shows on the home screen; every other screen is immersive (see STATUS_ON_HOME).
+            val value = prefs.getInt("fullscreen-mode", FullscreenMode.STATUS_ON_HOME.value)
+            return FullscreenMode.fromInt(value) ?: FullscreenMode.STATUS_ON_HOME
         }
         set(value) { prefs.edit().putInt("fullscreen-mode", value.value).apply() }
 
@@ -1334,73 +1335,13 @@ class Settings(private val context: Context) {
         set(value) { prefs.edit().putString("video-codec", value).apply() }
 
     // How often finger moves are sent to the phone: 0 is every sample as the panel reports it, otherwise resampled to
-    // that many a second. A QF panel reports about 95, which a 60 fps map shows as judder, so those units start at 120.
+    // that many a second. A QF panel reports about 95, which a 60 fps map shows as judder, so every unit starts at 240.
     var touchSendRate: Int
-        get() = if (prefs.contains("touch-send-rate")) prefs.getInt("touch-send-rate", 0)
-            else if (com.andrerinas.openheadunit.connection.zlinkcarplay.ZlinkScreenPolicy.getInstalledPackages(context).isNotEmpty())
-                // CoD OS: follows the system touch state (persist.sys.qf001.touch_rate, read only): fast -> 240, else 120.
-                (if (com.andrerinas.openheadunit.BuildConfig.CODOS) SystemTouchRate.defaultSendRate() else 120)
-            else 0
+        get() = prefs.getInt("touch-send-rate", DEFAULT_TOUCH_SEND_RATE)
         set(value) { prefs.edit().putInt("touch-send-rate", value).apply() }
 
     /** Puts the send rate back to this unit's default. */
     fun resetTouchSendRate() = prefs.edit().remove("touch-send-rate").apply()
-
-    // Keep the Hardware Composer on (see HardwareComposer). Off by default: the unit's own choice is left alone.
-    var hardwareComposer: Boolean
-        get() = prefs.getBoolean("hardware-composer", false)
-        set(value) { prefs.edit().putBoolean("hardware-composer", value).apply() }
-
-    // Fade between apps on the whole unit (see AppFadeOverlay). Off by default: it adds a system overlay.
-    var appFade: Boolean
-        get() = prefs.getBoolean("app-fade", false)
-        set(value) { prefs.edit().putBoolean("app-fade", value).apply() }
-
-    /** The transition animation scale the fade replaced; empty when it holds none. */
-    var appFadePreviousScale: String
-        get() = prefs.getString("app-fade-previous-scale", "") ?: ""
-        set(value) { prefs.edit().putString("app-fade-previous-scale", value).apply() }
-
-    // No Home and Back buttons on the unit's status bar (see StatusBarButtons). Off by default: it adds a system overlay.
-    var hideStatusBarButtons: Boolean
-        get() = prefs.getBoolean("hide-status-bar-buttons", false)
-        set(value) { prefs.edit().putBoolean("hide-status-bar-buttons", value).apply() }
-
-    // The unit's own screen at 90 Hz instead of 60 (see ScreenRefresh). Off by default.
-    var screenFastRefresh: Boolean
-        get() = prefs.getBoolean("screen-fast-refresh", false)
-        set(value) { prefs.edit().putBoolean("screen-fast-refresh", value).apply() }
-
-    // The wDSP ringtone in place of the unit's own (see QfRingtone). Off by default.
-    var wdspRingtone: Boolean
-        get() = prefs.getBoolean("wdsp-ringtone", false)
-        set(value) { prefs.edit().putBoolean("wdsp-ringtone", value).apply() }
-
-    /** What the phone app's ringtone setting held before; empty when it was not set. */
-    var ringtonePreviousPhone: String
-        get() = prefs.getString("ringtone-previous-phone", "") ?: ""
-        set(value) { prefs.edit().putString("ringtone-previous-phone", value).apply() }
-
-    /** Android's default ringtone before; empty when it was not set. */
-    var ringtonePreviousSystem: String
-        get() = prefs.getString("ringtone-previous-system", "") ?: ""
-        set(value) { prefs.edit().putString("ringtone-previous-system", value).apply() }
-
-    // Set while the screen is being switched at a start; found set at the next one, that switch never finished. Written
-    // at once: the unit may be powered off right after.
-    var screenRefreshSwitching: Boolean
-        get() = prefs.getBoolean("screen-refresh-switching", false)
-        set(value) { prefs.edit().putBoolean("screen-refresh-switching", value).commit() }
-
-    // Keep the touch panel at its fastest report rate (see TouchPanelOverride). Off by default.
-    var touchPanelOverride: Boolean
-        get() = prefs.getBoolean("touch-panel-override", false)
-        set(value) { prefs.edit().putBoolean("touch-panel-override", value).apply() }
-
-    // The panel's own refresh byte, remembered before overriding it.
-    var touchPanelStockRefresh: Int
-        get() = prefs.getInt("touch-panel-stock-refresh", TouchPanelOverride.STOCK_REFRESH)
-        set(value) { prefs.edit().putInt("touch-panel-stock-refresh", value).apply() }
 
     // CarPlay touch: interpolate between samples (even, a little later) or send the newest one. On by default.
     var carPlayTouchSmoothing: Boolean
@@ -2255,6 +2196,9 @@ class Settings(private val context: Context) {
 
     companion object {
         const val PREFS_NAME = "settings"
+
+        /** Finger moves sent to the phone a second until the user picks another rate (see [touchSendRate]). */
+        const val DEFAULT_TOUCH_SEND_RATE = 240
 
         const val KEY_BINDINGS = "key-bindings"
 

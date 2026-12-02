@@ -188,31 +188,10 @@ class App : Application(), Application.ActivityLifecycleCallbacks {
      * (📻 stand 198, 27.11: three crashes in App.onCreate). Called from [initUnlockedOnce], so once, at start or at unlock.
      */
     private fun startFeaturesThatNeedSettings() {
-        // The unit starts with the Hardware Composer off; put it back on if the user chose that.
-        try {
-            if (com.andrerinas.openheadunit.utils.Settings(this).hardwareComposer) {
-                com.andrerinas.openheadunit.utils.HardwareComposer.apply(this, true, delayMs = 15_000L)
-            }
-        } catch (e: Exception) {
-            com.andrerinas.openheadunit.utils.AppLog.w("HardwareComposer: not applied at start: ${e.message}")
-        }
-        // The app fade, switched on again after a restart if the user chose it.
-        com.andrerinas.openheadunit.utils.AppFadeOverlay.applyAtStart(this, delayMs = 15_000L)
-        com.andrerinas.openheadunit.utils.StatusBarButtons.applyAtStart(this, delayMs = 17_000L)
-        // The screen comes up at 60 Hz after a reboot; back to 90 if the user chose that (inert on CoD OS: ScreenRefresh returns on CODOS).
-        com.andrerinas.openheadunit.utils.ScreenRefresh.applyAtStart(this, delayMs = 20_000L)
         // Our own picture on CarPlay's car-maker tile, mounted again after each reboot.
         if (!com.andrerinas.openheadunit.BuildConfig.CODOS &&
             com.andrerinas.openheadunit.connection.zlinkcarplay.ZlinkScreenPolicy.getInstalledPackages(this).isNotEmpty()) {
             com.andrerinas.openheadunit.connection.zlinkcarplay.CarPlayHomeIcon.apply(this)
-        }
-        // The touch panel comes up at its own rate after a reboot; raise it again if the user chose that.
-        try {
-            if (com.andrerinas.openheadunit.utils.Settings(this).touchPanelOverride) {
-                com.andrerinas.openheadunit.utils.TouchPanelOverride.apply(this, true, delayMs = 15_000L)
-            }
-        } catch (e: Exception) {
-            com.andrerinas.openheadunit.utils.AppLog.w("TouchPanelOverride: not applied at start: ${e.message}")
         }
         // The root-only debug switch lives in settings and is read by the shell code from this copy.
         try {

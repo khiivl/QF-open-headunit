@@ -65,13 +65,6 @@ object QfUnitSetup {
         /** Null while the choice was never stored. */
         val hideZlinkUi: Boolean?,
         val carLauncher: Boolean,
-        val touchPanelOverride: Boolean,
-        val hardwareComposer: Boolean,
-        val hideStatusBarButtons: Boolean,
-        val screenFastRefresh: Boolean,
-        val wdspRingtone: Boolean,
-        val ringtonePreviousPhone: String,
-        val ringtonePreviousSystem: String,
     )
 
     fun beforeReset(context: Context): BeforeReset {
@@ -80,13 +73,6 @@ object QfUnitSetup {
             displaySizePreset = settings.displaySizePreset,
             hideZlinkUi = if (settings.hasStoredHideZlinkUi()) settings.hideZlinkUi else null,
             carLauncher = settings.enableCarLauncher,
-            touchPanelOverride = settings.touchPanelOverride,
-            hardwareComposer = settings.hardwareComposer,
-            hideStatusBarButtons = settings.hideStatusBarButtons,
-            screenFastRefresh = settings.screenFastRefresh,
-            wdspRingtone = settings.wdspRingtone,
-            ringtonePreviousPhone = settings.ringtonePreviousPhone,
-            ringtonePreviousSystem = settings.ringtonePreviousSystem,
         )
     }
 
@@ -102,14 +88,6 @@ object QfUnitSetup {
         before.displaySizePreset?.let { settings.displaySizePreset = it }
         before.hideZlinkUi?.let { settings.hideZlinkUi = it }
         settings.enableCarLauncher = before.carLauncher
-        // The overlay stays on over a reset, so the switch has to go on saying so.
-        settings.hideStatusBarButtons = before.hideStatusBarButtons
-        // The screen keeps its rate over a reset too.
-        settings.screenFastRefresh = before.screenFastRefresh
-        // And the unit keeps its ringtone, with what there is to go back to.
-        settings.wdspRingtone = before.wdspRingtone
-        settings.ringtonePreviousPhone = before.ringtonePreviousPhone
-        settings.ringtonePreviousSystem = before.ringtonePreviousSystem
         val panel = DisplayMetrics()
         val displays = app.getSystemService(Context.DISPLAY_SERVICE) as DisplayManager
         @Suppress("DEPRECATION")
@@ -123,8 +101,6 @@ object QfUnitSetup {
             }
         }
         pin(app)
-        if (before.touchPanelOverride && !settings.touchPanelOverride) TouchPanelOverride.apply(app, false)
-        if (before.hardwareComposer && !settings.hardwareComposer) HardwareComposer.apply(app, false)
         // With root as the way in, Root only goes back on once root is granted, as in the setup.
         CoroutineScope(Dispatchers.IO).launch {
             if (settings.shellRootPreferred && OemAppManager.requestRootNow()) settings.rootOnlyDebug = true

@@ -173,10 +173,6 @@ object SettingsBackupManager {
         "debug-video-low-latency" to ValueType.BOOLEAN,
         "debug-root-only" to ValueType.BOOLEAN,
         "carplay-touch-smoothing" to ValueType.BOOLEAN,
-        "touch-panel-override" to ValueType.BOOLEAN,
-        "touch-panel-stock-refresh" to ValueType.INT,
-        "hardware-composer" to ValueType.BOOLEAN,
-        "screen-fast-refresh" to ValueType.BOOLEAN,
         "touch-send-rate" to ValueType.INT,
         "debug-video-feed-hold-ms" to ValueType.INT,
         "debug-force-memory-profile" to ValueType.STRING,
@@ -509,9 +505,23 @@ object SettingsBackupManager {
         return ResetResult(result.resetKeys + scanKeys.size, result.changedKeys + scanKeys.keys)
     }
 
+    /**
+     * Settings the driver can change that a backup leaves out (the home screen's layout and picture,
+     * files and bindings tied to this unit), so a reset clears them as well. Connection history and
+     * other state the app keeps for itself stays.
+     */
+    internal val resetOnlyKeys = setOf(
+        "home-background-image-path", "home-widgets", "home-widget-pages",
+        "loading-screen-media-path", "loading-screen-media-type",
+        "video-profile-starvation-cap",
+        "allow-external-configuration", "auto-resume-playback-on-reconnect",
+        "log-capture-enabled", "log-level", "log-location", "log-source",
+        "screen-orientation", "sync-media-session-aa-metadata", "key-bindings"
+    )
+
     fun resetPreferencesToDefaults(prefs: SharedPreferences): ResetResult {
         val existingPreferences = prefs.all
-        val changedKeys = backupKeys.keys
+        val changedKeys = (backupKeys.keys + resetOnlyKeys)
             .filter { key -> existingPreferences.containsKey(key) }
             .toCollection(linkedSetOf())
 

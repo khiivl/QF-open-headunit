@@ -87,12 +87,7 @@ class SettingsProfilePolicyTest {
         assertTrue("autoStartSettings" in hidden)
         assertTrue("autoConnectSettings" in hidden)
         assertTrue("rootOnlyDebug" in hidden)
-        assertTrue("hardwareComposer" in hidden)
-        assertTrue("touchPanelOverride" in hidden)
         assertTrue("autoEnableHotspot" in hidden)
-        assertTrue("appFade" in hidden)
-        assertTrue("hideStatusBarButtons" in hidden)
-        assertTrue("screenFastRefresh" in hidden)
     }
 
     @Test fun otherBuildsKeepTheChoiceOfConnectionTypes() {

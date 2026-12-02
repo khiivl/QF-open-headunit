@@ -196,165 +196,6 @@ class SettingsFragment : Fragment() {
     private var pendingFullscreenMode by pending::fullscreenMode
     private var pendingViewMode by pending::viewMode
     private var pendingCarPlayTouchSmoothing by pending::carPlayTouchSmoothing
-    private var trialDialog: androidx.appcompat.app.AlertDialog? = null
-
-    /**
-     * Turns something risky on for a trial, as a desktop does with a new screen mode: it goes off again unless Keep is
-     * pressed in time, so a screen or touch panel it leaves unusable puts itself right. Only Keep stores the setting.
-     * [start] says whether it took effect.
-     */
-    private fun runTrial(title: Int, start: suspend () -> Boolean, keep: () -> Unit, revert: () -> Unit) {
-        var kept = false
-        var timer: android.os.CountDownTimer? = null
-        val seconds = com.andrerinas.openheadunit.utils.HardwareComposer.TRIAL_SECONDS
-        val dialog = MaterialAlertDialogBuilder(requireContext(), R.style.DarkAlertDialog)
-            .setTitle(title)
-            .setMessage(getString(R.string.hardware_composer_trial_message, seconds))
-            .setPositiveButton(R.string.hardware_composer_keep) { _, _ ->
-                kept = true
-                keep()
-            }
-            .setNegativeButton(R.string.hardware_composer_turn_off, null)
-            .create()
-        // Every way out but Keep ends here: the button, Back, a tap outside, the countdown, leaving the screen.
-        dialog.setOnDismissListener {
-            timer?.cancel()
-            trialDialog = null
-            if (!kept) revert()
-            if (isAdded) updateSettingsList()
-        }
-        trialDialog = dialog
-        dialog.show()
-        viewLifecycleOwner.lifecycleScope.launch {
-            if (!start() && dialog.isShowing) {
-                dialog.dismiss()
-                com.andrerinas.openheadunit.utils.ToastUtils.showToast(
-                    requireContext(), R.string.trial_failed, android.widget.Toast.LENGTH_LONG, force = true
-                )
-            }
-        }
-        timer = object : android.os.CountDownTimer(seconds * 1000L, 1000L) {
-            override fun onTick(millisLeft: Long) {
-                if (isAdded) dialog.setMessage(
-                    getString(R.string.hardware_composer_trial_message, ((millisLeft + 999) / 1000).toInt()))
-            }
-
-            override fun onFinish() = dialog.dismiss()
-        }.start()
-    }
-
-    private fun setAppFade(on: Boolean) {
-        val app = requireContext().applicationContext
-        viewLifecycleOwner.lifecycleScope.launch {
-            val fade = com.andrerinas.openheadunit.utils.AppFadeOverlay
-            val result = if (on) fade.enable(app) else fade.disable(app)
-            val message = when (result) {
-                com.andrerinas.openheadunit.utils.AppFadeOverlay.Result.ON -> {
-                    settings.appFade = true
-                    null
-                }
-                com.andrerinas.openheadunit.utils.AppFadeOverlay.Result.RESTART_TO_FINISH_ON -> {
-                    settings.appFade = true
-                    R.string.app_fade_restart
-                }
-                com.andrerinas.openheadunit.utils.AppFadeOverlay.Result.OFF -> {
-                    settings.appFade = false
-                    null
-                }
-                com.andrerinas.openheadunit.utils.AppFadeOverlay.Result.RESTART_TO_FINISH_OFF -> {
-                    settings.appFade = false
-                    R.string.app_fade_restart_off
-                }
-                com.andrerinas.openheadunit.utils.AppFadeOverlay.Result.NO_ROOT -> R.string.app_fade_no_root
-                com.andrerinas.openheadunit.utils.AppFadeOverlay.Result.FAILED -> R.string.app_fade_failed
-            }
-            if (!isAdded) return@launch
-            message?.let { ToastUtils.showToast(app, it, Toast.LENGTH_LONG, force = true) }
-            updateSettingsList()
-        }
-    }
-
-    private fun setStatusBarButtonsHidden(hidden: Boolean) {
-        val app = requireContext().applicationContext
-        viewLifecycleOwner.lifecycleScope.launch {
-            val buttons = com.andrerinas.openheadunit.utils.StatusBarButtons
-            val message = when (if (hidden) buttons.hide(app) else buttons.show(app)) {
-                com.andrerinas.openheadunit.utils.StatusBarButtons.Result.HIDDEN -> {
-                    settings.hideStatusBarButtons = true
-                    null
-                }
-                com.andrerinas.openheadunit.utils.StatusBarButtons.Result.RESTART_TO_FINISH -> {
-                    settings.hideStatusBarButtons = true
-                    R.string.status_bar_buttons_restart
-                }
-                com.andrerinas.openheadunit.utils.StatusBarButtons.Result.SHOWN -> {
-                    settings.hideStatusBarButtons = false
-                    null
-                }
-                com.andrerinas.openheadunit.utils.StatusBarButtons.Result.NO_ROOT -> R.string.status_bar_buttons_no_root
-                com.andrerinas.openheadunit.utils.StatusBarButtons.Result.FAILED -> R.string.status_bar_buttons_failed
-            }
-            if (!isAdded) return@launch
-            message?.let { ToastUtils.showToast(app, it, Toast.LENGTH_LONG, force = true) }
-            updateSettingsList()
-        }
-    }
-
-    private fun tryHardwareComposer() {
-        val app = requireContext().applicationContext
-        runTrial(R.string.hardware_composer_trial_title,
-            start = { com.andrerinas.openheadunit.utils.HardwareComposer.apply(app, true); true },
-            keep = { settings.hardwareComposer = true },
-            revert = { com.andrerinas.openheadunit.utils.HardwareComposer.apply(app, false) })
-    }
-
-    private fun setWdspRingtone(on: Boolean) {
-        val app = requireContext().applicationContext
-        viewLifecycleOwner.lifecycleScope.launch {
-            val ringtone = com.andrerinas.openheadunit.utils.QfRingtone
-            val message = when (ringtone.set(app, on)) {
-                com.andrerinas.openheadunit.utils.QfRingtone.Result.DONE -> {
-                    settings.wdspRingtone = on
-                    null
-                }
-                com.andrerinas.openheadunit.utils.QfRingtone.Result.NOT_AUDIO -> R.string.wdsp_ringtone_not_audio
-                com.andrerinas.openheadunit.utils.QfRingtone.Result.NO_ROOT -> R.string.wdsp_ringtone_no_root
-                com.andrerinas.openheadunit.utils.QfRingtone.Result.FAILED -> R.string.wdsp_ringtone_failed
-            }
-            if (!isAdded) return@launch
-            message?.let { ToastUtils.showToast(app, it, Toast.LENGTH_LONG, force = true) }
-            updateSettingsList()
-        }
-    }
-
-    private fun tryFastRefresh() {
-        val app = requireContext().applicationContext
-        val refresh = com.andrerinas.openheadunit.utils.ScreenRefresh
-        runTrial(R.string.screen_fast_refresh_trial_title,
-            start = { refresh.set(app, true) == com.andrerinas.openheadunit.utils.ScreenRefresh.Result.DONE },
-            keep = { settings.screenFastRefresh = true },
-            revert = { refresh.apply(app, false) })
-    }
-
-    private fun tryTouchPanelOverride() {
-        val app = requireContext().applicationContext
-        runTrial(R.string.touch_override_trial_title,
-            start = { com.andrerinas.openheadunit.utils.TouchPanelOverride.set(app, true) },
-            keep = {
-                settings.touchPanelOverride = true
-                // The faster panel is there to be used, so the send rate goes to Faster 240 Hz with it.
-                settings.touchSendRate = OVERRIDE_TOUCH_RATE
-                pendingTouchSendRate = OVERRIDE_TOUCH_RATE
-                updateSettingsList()
-            },
-            revert = { com.andrerinas.openheadunit.utils.TouchPanelOverride.apply(app, false) })
-    }
-
-    override fun onStop() {
-        trialDialog?.dismiss()
-        super.onStop()
-    }
-
     private var pendingForceSoftware by pending::forceSoftware
     private var pendingSoftwareVideoDecoder by pending::softwareVideoDecoder
     private var pendingVideoCodec by pending::videoCodec
@@ -1802,68 +1643,6 @@ class SettingsFragment : Fragment() {
         // --- Graphic Settings ---
         items.add(SettingItem.CategoryHeader("graphic", R.string.category_graphic))
 
-        items.add(SettingItem.ToggleSettingEntry(
-            stableId = "hardwareComposer",
-            nameResId = R.string.hardware_composer,
-            descriptionResId = R.string.hardware_composer_summary,
-            helpResId = R.string.hardware_composer_help,
-            isChecked = settings.hardwareComposer,
-            searchKeywords = "hardware composer hwc compositor overlay gpu",
-            // Takes effect at once, not on Save: turning it on is a trial that has to be confirmed.
-            onCheckedChanged = { isChecked ->
-                if (isChecked) {
-                    tryHardwareComposer()
-                } else {
-                    settings.hardwareComposer = false
-                    com.andrerinas.openheadunit.utils.HardwareComposer.apply(requireContext(), false)
-                    updateSettingsList()
-                }
-            }
-        ))
-
-        if (!com.andrerinas.openheadunit.BuildConfig.CODOS &&
-            com.andrerinas.openheadunit.connection.zlinkcarplay.ZlinkScreenPolicy
-                .getInstalledPackages(requireContext()).isNotEmpty()) {
-            items.add(SettingItem.ToggleSettingEntry(
-                stableId = "screenFastRefresh",
-                nameResId = R.string.screen_fast_refresh,
-                descriptionResId = R.string.screen_fast_refresh_summary,
-                helpResId = R.string.screen_fast_refresh_help,
-                isChecked = settings.screenFastRefresh,
-                searchKeywords = "90 hz screen display refresh rate smooth overclock",
-                // Takes effect at once, not on Save: turning it on is a trial that has to be confirmed.
-                onCheckedChanged = { isChecked ->
-                    if (isChecked) {
-                        tryFastRefresh()
-                    } else {
-                        settings.screenFastRefresh = false
-                        com.andrerinas.openheadunit.utils.ScreenRefresh.apply(requireContext(), false)
-                        updateSettingsList()
-                    }
-                }
-            ))
-            items.add(SettingItem.ToggleSettingEntry(
-                stableId = "appFade",
-                nameResId = R.string.app_fade,
-                descriptionResId = R.string.app_fade_summary,
-                helpResId = R.string.app_fade_help,
-                isChecked = settings.appFade,
-                searchKeywords = "app fade animation transition open close system",
-                // Takes effect at once, not on Save: it changes the system, not this app.
-                onCheckedChanged = { isChecked -> setAppFade(isChecked) }
-            ))
-            items.add(SettingItem.ToggleSettingEntry(
-                stableId = "hideStatusBarButtons",
-                nameResId = R.string.status_bar_buttons,
-                descriptionResId = R.string.status_bar_buttons_summary,
-                helpResId = R.string.status_bar_buttons_help,
-                isChecked = settings.hideStatusBarButtons,
-                searchKeywords = "status bar home back button hide navigation",
-                // Takes effect at once, not on Save: it changes the system, not this app.
-                onCheckedChanged = { isChecked -> setStatusBarButtonsHidden(isChecked) }
-            ))
-        }
-
         items.add(SettingItem.SettingEntry(
             stableId = "resolution",
             nameResId = R.string.resolution,
@@ -2208,19 +1987,6 @@ class SettingsFragment : Fragment() {
 
         // --- Audio Settings ---
         items.add(SettingItem.CategoryHeader("audio", R.string.category_audio))
-
-        if (com.andrerinas.openheadunit.utils.QfRingtone.isSupported(requireContext())) {
-            items.add(SettingItem.ToggleSettingEntry(
-                stableId = "wdspRingtone",
-                nameResId = R.string.wdsp_ringtone,
-                descriptionResId = R.string.wdsp_ringtone_summary,
-                helpResId = R.string.wdsp_ringtone_help,
-                isChecked = settings.wdspRingtone,
-                searchKeywords = "ringtone ring phone call sound wdsp",
-                // Takes effect at once, not on Save: it changes the unit, not this app.
-                onCheckedChanged = { isChecked -> setWdspRingtone(isChecked) }
-            ))
-        }
 
         items.add(SettingItem.ToggleSettingEntry(
             stableId = "enableAudioSink",
@@ -2638,30 +2404,6 @@ class SettingsFragment : Fragment() {
 
         // --- Input Settings ---
         items.add(SettingItem.CategoryHeader("input", R.string.category_input))
-
-        items.add(SettingItem.ToggleSettingEntry(
-            stableId = "touchPanelOverride",
-            nameResId = R.string.touch_override,
-            descriptionResId = R.string.touch_override_summary,
-            helpResId = R.string.touch_override_help,
-            isChecked = settings.touchPanelOverride,
-            searchKeywords = "touch driver override panel rate hz goodix",
-            // Takes effect at once, not on Save: turning it on is a trial that has to be confirmed.
-            onCheckedChanged = { isChecked ->
-                if (isChecked) {
-                    tryTouchPanelOverride()
-                } else {
-                    settings.touchPanelOverride = false
-                    // Back to the default rate, unless another one was chosen since the override set its own.
-                    if (settings.touchSendRate == OVERRIDE_TOUCH_RATE) {
-                        settings.resetTouchSendRate()
-                        pendingTouchSendRate = settings.touchSendRate
-                    }
-                    com.andrerinas.openheadunit.utils.TouchPanelOverride.apply(requireContext(), false)
-                    updateSettingsList()
-                }
-            }
-        ))
 
         items.add(SettingItem.SettingEntry(
             stableId = "carPlayTouchSmoothing",
@@ -5903,7 +5645,6 @@ class SettingsFragment : Fragment() {
         private val SAVE_ITEM_ID = 1001
 
         /** The send rate that goes on with the touch driver override. */
-        private const val OVERRIDE_TOUCH_RATE = 240
 
         /**
          * The external-Bluetooth probe runs here rather than on the fragment's scope, and its
