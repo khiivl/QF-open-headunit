@@ -1621,7 +1621,8 @@ class Settings(private val context: Context) {
 
     // Attach dummy Equalizer effect to AudioTrack/AudioMixer session to force HW DSP hardware routing
     var attachHwDspEqualizer: Boolean
-        get() = prefs.getBoolean("attach_hw_dsp_equalizer", false)
+        // On by default: it routes the sound through this unit's DSP, which is how the QF K706 is meant to be used.
+        get() = prefs.getBoolean("attach_hw_dsp_equalizer", true)
         set(value) { prefs.edit().putBoolean("attach_hw_dsp_equalizer", value).apply() }
 
     var micNoiseSuppressor: Boolean

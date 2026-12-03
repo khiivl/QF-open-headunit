@@ -37,12 +37,21 @@ object SettingsProfilePolicy {
         "debugVideoFaultInjection", "debugVideoFaultRate", "debugVideoFaultBudget", "debugVideoFeedHold",
         "debugForceMemoryProfile",
         // Nothing here is meant for this unit: other makes' head unit tweaks (Adayo, Haval), the windshield HUD flip, the
-        // scaling fix for old SurfaceView devices, the rest of the WiFi Direct transport (Native Android Auto runs over the
-        // hotspot), and the check for the upstream project's releases. The code stays, the rows are hidden and the values
-        // are pinned off by QfUnitSetup.pin, so it can be brought back.
-        "deviceSpecificSettings", "hudMirroring", "forcedScale", "check_for_updates",
+        // rest of the WiFi Direct transport (Native Android Auto runs over the hotspot), and the check for the upstream
+        // project's releases. The code stays, the rows are hidden and the values are pinned off by QfUnitSetup.pin, so it
+        // can be brought back.
+        "deviceSpecificSettings", "hudMirroring", "check_for_updates",
         "wifiDirectBand", "autoRestartWifiWhenP2pStuck", "wifiDirectNewIdentity", "wifiDirectLastNetwork",
         "wifiDirectGroupIdentity",
+        // The K706 has a 5 GHz hotspot, no lock screen, no instrument cluster and no Android Bluetooth adapter (the phone
+        // link is its own module), so these have nothing to choose: the 2.4 GHz video and audio fallbacks, the audio
+        // sink switch, the Android Bluetooth adapter for the handshake, the companion-app access, the lock screen, calls
+        // in Self Mode, automation apps, and the relay board of another make's Bluetooth route. The renderer, decoder and
+        // panel settings (view mode, forced scale, software decoding, orientation, pixel aspect ratio) stay offered, and
+        // so does the hardware DSP equalizer trigger, which routes the sound through the unit's DSP. Where a setting could
+        // be turned on on purpose (AAC audio, automation apps), the stored value is left as it is and is not pinned.
+        "narrowBandProfileCap", "useAacAudio", "enableAudioSink", "raiseProjectionDuringCall", "showOverLockScreen",
+        "allowExternalConfiguration", "thirdPartyAccess", "nativeAaEnableBluetooth", "Esp32Relay",
     )
 
     /**

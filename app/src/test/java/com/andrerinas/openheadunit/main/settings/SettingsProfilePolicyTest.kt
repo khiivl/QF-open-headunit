@@ -72,7 +72,7 @@ class SettingsProfilePolicyTest {
         for (mode in listOf(true, false)) {
             val hidden = SettingsProfilePolicy.hiddenIds(zlinkUnit = true, carPlayMode = mode)
             for (id in listOf("appLanguage", "hotspotNameAndPassword", "projectionMode", "autoReconnectOnAccOn",
-                "screenOrientation", "enableCarLauncher", "exportSettings", "logLevel")) {
+                "enableCarLauncher", "exportSettings", "logLevel", "attachHwDspEqualizer")) {
                 assertFalse("$id must show in carPlayMode=$mode", id in hidden)
             }
         }
@@ -81,12 +81,22 @@ class SettingsProfilePolicyTest {
     @Test fun settingsThatDoNotApplyToTheUnitAreHiddenInEveryMode() {
         for (mode in listOf(true, false)) {
             val hidden = SettingsProfilePolicy.hiddenIds(zlinkUnit = true, carPlayMode = mode)
-            for (id in listOf("deviceSpecificSettings", "hudMirroring", "forcedScale", "check_for_updates", "wifiDirectBand",
-                "autoRestartWifiWhenP2pStuck", "wifiDirectNewIdentity", "wifiDirectLastNetwork", "wifiDirectGroupIdentity")) {
+            for (id in listOf("deviceSpecificSettings", "hudMirroring", "check_for_updates", "wifiDirectBand",
+                "autoRestartWifiWhenP2pStuck", "wifiDirectNewIdentity", "wifiDirectLastNetwork", "wifiDirectGroupIdentity",
+                "narrowBandProfileCap", "useAacAudio", "enableAudioSink", "raiseProjectionDuringCall", "showOverLockScreen",
+                "allowExternalConfiguration", "thirdPartyAccess", "nativeAaEnableBluetooth", "Esp32Relay")) {
                 assertTrue("$id must be hidden in carPlayMode=$mode", id in hidden)
             }
         }
         assertTrue(SettingsProfilePolicy.hiddenIds(zlinkUnit = false).isEmpty())
+    }
+
+    @Test fun rendererDecoderAndPanelSettingsAreOfferedInAndroidAutoMode() {
+        val hidden = SettingsProfilePolicy.hiddenIds(zlinkUnit = true, carPlayMode = false)
+        for (id in listOf("viewMode", "forcedScale", "forceSoftwareDecoding", "softwareVideoDecoder", "debugVideoLowLatency",
+            "screenOrientation", "pixelAspectRatioE4", "attachHwDspEqualizer")) {
+            assertFalse("$id must be offered", id in hidden)
+        }
     }
 
     @Test fun codosHidesTheChoiceOfConnectionTypes() {

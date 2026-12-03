@@ -106,7 +106,10 @@ class AppDrawerFragment : DialogFragment() {
         fun launchPackage(context: Context, packageName: String): Boolean {
             return try {
                 val intent = context.packageManager.getLaunchIntentForPackage(packageName) ?: return false
-                context.startActivity(intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+                context.startActivity(
+                    intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
+                    com.andrerinas.openheadunit.utils.AppFade.launchOptions(context)
+                )
                 true
             } catch (e: Exception) {
                 AppLog.e(TAG, "Launch failed for $packageName", e)
@@ -511,7 +514,7 @@ class AppDrawerFragment : DialogFragment() {
 
         var launched = false
         try {
-            startActivity(launchIntent)
+            startActivity(launchIntent, com.andrerinas.openheadunit.utils.AppFade.launchOptions(requireContext()))
             launched = true
         } catch (e: Exception) {
             AppLog.w(TAG, "Direct launch failed for $comp, trying getLaunchIntentForPackage fallback", e)

@@ -62,6 +62,10 @@ object QfUnitSetup {
             if (settings.autoRestartWifiWhenP2pStuck) settings.autoRestartWifiWhenP2pStuck = false
             val deviceSpecific = com.andrerinas.openheadunit.device.DeviceSpecificHeadUnitSettings(context)
             if (deviceSpecific.modelKey != "none") deviceSpecific.modelKey = "none"
+            // The audio sink of this unit is always on: its row is hidden. (The renderer, decoder and panel settings are the
+            // owner's to change and are not pinned.)
+            if (!settings.enableAudioSink) settings.enableAudioSink = true
+            if (settings.nativeAaEnableBluetooth) settings.nativeAaEnableBluetooth = false
         }
     }
 

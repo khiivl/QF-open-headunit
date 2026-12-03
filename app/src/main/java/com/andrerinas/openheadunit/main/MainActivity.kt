@@ -1374,6 +1374,7 @@ class MainActivity : BaseActivity() {
 
     override fun onResume() {
         super.onResume()
+        com.andrerinas.openheadunit.utils.AppFade.fadeHome(this)
         SettingsActivity.onMainScreenResumed()
         val imm = getSystemService(Context.INPUT_METHOD_SERVICE) as? android.view.inputmethod.InputMethodManager
         window.peekDecorView()?.let { v ->
