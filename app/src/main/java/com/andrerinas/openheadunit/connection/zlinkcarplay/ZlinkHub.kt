@@ -274,9 +274,8 @@ object ZlinkHub {
      * Injects a touch event toward the daemon on the control channel (port 1777).
      * Safe to call from any thread, including the UI thread.
      */
-    fun injectTouch(x: Int, y: Int, down: Boolean) {
-        val frame = ZlinkWire.encodeTouch(x, y, down)
-        inject(frame)
+    fun injectTouch(contacts: List<ZlinkWire.Contact>) {
+        inject(ZlinkWire.encodeTouches(contacts))
     }
 
     /**

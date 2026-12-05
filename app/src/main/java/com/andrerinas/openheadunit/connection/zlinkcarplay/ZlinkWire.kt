@@ -96,39 +96,35 @@ object ZlinkWire {
         return AudioChunk(rate, ch, bits, payload.copyOfRange(MEDIA_HEADER, payload.size))
     }
 
+    /** One finger in a touch event. [id] is CarPlay's finger slot: 0 for the first finger, 1 for the second. */
+    data class Contact(val id: Int, val x: Int, val y: Int, val down: Boolean)
+
+    /** One touch event of the first finger alone, see [encodeTouches]. */
+    fun encodeTouch(x: Int, y: Int, down: Boolean): ByteArray = encodeTouches(listOf(Contact(0, x, y, down)))
+
     /**
-     * One touch event as the app sends it to the daemon: protobuf `{1: {1: 0, 2: x, 3: y, 4: action}}`
-     * where action is 1 while the finger is down or moving and 0 on release. Coordinates are in video
-     * pixels. Returns the complete zLink frame.
+     * One touch event as the app sends it to the daemon (`zj.control.MultiTouch`): protobuf
+     * `{1: {1: id, 2: x, 3: y, 4: action}}`, field 1 once per finger, where action is 1 while the finger is down or
+     * moving and 0 on release. Coordinates are in video pixels. For CarPlay the daemon reads the first two entries.
+     * Returns the complete zLink frame.
      */
-    fun encodeTouch(x: Int, y: Int, down: Boolean): ByteArray {
-        // Fast direct byte encoding to eliminate stream allocations on high-rate touch streams
-        val buf = ByteArray(32)
-        buf[0] = 0xFF.toByte(); buf[1] = 0xFF.toByte(); buf[2] = 0xFF.toByte(); buf[3] = 0x10
-        putBe32(buf, 8, TYPE_TOUCH)
-
-        var p = 14
-        val bodyStart = p
-        buf[p++] = 0x08; buf[p++] = 0
-        buf[p++] = 0x10
-        var vx = x
-        while (vx >= 0x80) { buf[p++] = ((vx and 0x7F) or 0x80).toByte(); vx = vx ushr 7 }
-        buf[p++] = vx.toByte()
-        buf[p++] = 0x18
-        var vy = y
-        while (vy >= 0x80) { buf[p++] = ((vy and 0x7F) or 0x80).toByte(); vy = vy ushr 7 }
-        buf[p++] = vy.toByte()
-        buf[p++] = 0x20
-        buf[p++] = if (down) 1 else 0
-
-        val bodyLen = p - bodyStart
-        buf[12] = 0x0A
-        buf[13] = bodyLen.toByte()
-        val payloadLen = bodyLen + 2
-        putBe32(buf, 4, payloadLen)
-
-        val frame = ByteArray(FRAME_HEADER + payloadLen)
-        System.arraycopy(buf, 0, frame, 0, frame.size)
+    fun encodeTouches(contacts: List<Contact>): ByteArray {
+        val payload = java.io.ByteArrayOutputStream(32)
+        val body = java.io.ByteArrayOutputStream(16)
+        for (c in contacts) {
+            body.reset()
+            body.write(0x08); writeVarint(body, c.id)
+            body.write(0x10); writeVarint(body, c.x)
+            body.write(0x18); writeVarint(body, c.y)
+            body.write(0x20); body.write(if (c.down) 1 else 0)
+            payload.write(0x0A); payload.write(body.size())
+            body.writeTo(payload)
+        }
+        val frame = ByteArray(FRAME_HEADER + payload.size())
+        frame[0] = 0xFF.toByte(); frame[1] = 0xFF.toByte(); frame[2] = 0xFF.toByte(); frame[3] = 0x10
+        putBe32(frame, 4, payload.size())
+        putBe32(frame, 8, TYPE_TOUCH)
+        System.arraycopy(payload.toByteArray(), 0, frame, FRAME_HEADER, payload.size())
         return frame
     }
 

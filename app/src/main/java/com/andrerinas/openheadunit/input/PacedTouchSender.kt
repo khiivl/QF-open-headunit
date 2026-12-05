@@ -5,11 +5,11 @@ import android.os.Looper
 import android.os.SystemClock
 
 /**
- * Sends one finger's moves on a steady grid through [TouchMoveResampler], for a link that takes plain press, move and
- * release (CarPlay's). A rate of 0 passes every sample straight on. Main thread only; times are on the uptime clock,
- * as MotionEvent's are.
+ * Sends the moves of the fingers that are down on a steady grid through [TouchMoveResampler], for a link that takes
+ * the state of each finger (CarPlay's): [emit] gets every finger's position and the ids of those lifting. A rate of 0
+ * passes every sample straight on. Main thread only; times are on the uptime clock, as MotionEvent's are.
  */
-class PacedTouchSender(private val emit: (RemoteTouchPolicy.Pointer, Boolean) -> Unit) {
+class PacedTouchSender(private val emit: (List<RemoteTouchPolicy.Pointer>, Set<Int>) -> Unit) {
 
     /** False sends the newest position on each grid time as it is: sooner than interpolating, less even. */
     private var interpolate = true
@@ -23,7 +23,7 @@ class PacedTouchSender(private val emit: (RemoteTouchPolicy.Pointer, Boolean) ->
     private val tick = object : Runnable {
         override fun run() {
             val next = if (interpolate) resampler.tick(gridAt) else resampler.flush()
-            next?.let { emit(it.pointers[0], true) }
+            next?.let { emit(it.pointers, emptySet()) }
             if (resampler.isSettled()) {
                 running = false
                 return
@@ -39,16 +39,23 @@ class PacedTouchSender(private val emit: (RemoteTouchPolicy.Pointer, Boolean) ->
         stop()
         interpolate = interpolated
         rate = sendRate
-        emit(pointer, true)
+        emit(listOf(pointer), emptySet())
         resampler.anchor(at, listOf(pointer))
     }
 
-    fun move(at: Long, pointer: RemoteTouchPolicy.Pointer) {
+    /** A further finger has landed: [pointers] are all that are down now. */
+    fun join(at: Long, pointers: List<RemoteTouchPolicy.Pointer>) {
+        settle()
+        emit(pointers, emptySet())
+        resampler.anchor(at, pointers)
+    }
+
+    fun move(at: Long, pointers: List<RemoteTouchPolicy.Pointer>) {
         if (rate <= 0) {
-            emit(pointer, true)
+            emit(pointers, emptySet())
             return
         }
-        resampler.add(at, listOf(pointer))
+        resampler.add(at, pointers)
         if (!running) {
             running = true
             gridAt = SystemClock.uptimeMillis().toDouble()
@@ -56,12 +63,16 @@ class PacedTouchSender(private val emit: (RemoteTouchPolicy.Pointer, Boolean) ->
         }
     }
 
-    /** Lifts the finger, after any position still waiting for its grid time. */
-    fun release(at: Long, pointer: RemoteTouchPolicy.Pointer) {
+    /** Lifts the fingers in [lifted], after any position still waiting for its grid time. [pointers] includes them. */
+    fun lift(at: Long, pointers: List<RemoteTouchPolicy.Pointer>, lifted: Set<Int>) {
+        settle()
+        emit(pointers, lifted)
+        resampler.anchor(at, pointers.filter { it.id !in lifted })
+    }
+
+    private fun settle() {
         stop()
-        if (rate > 0) resampler.flush()?.let { emit(it.pointers[0], true) }
-        emit(pointer, false)
-        resampler.anchor(at, listOf(pointer))
+        if (rate > 0) resampler.flush()?.let { emit(it.pointers, emptySet()) }
     }
 
     fun stop() {

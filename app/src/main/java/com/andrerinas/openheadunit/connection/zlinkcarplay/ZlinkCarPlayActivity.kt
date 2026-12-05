@@ -395,48 +395,64 @@ class ZlinkCarPlayActivity : BaseActivity() {
         super.onDestroy()
     }
 
-    private val touchSender = com.andrerinas.openheadunit.input.PacedTouchSender { p, down ->
-        ZlinkHub.injectTouch(p.x.toInt(), p.y.toInt(), down)
+    private val touchSender = com.andrerinas.openheadunit.input.PacedTouchSender { pointers, lifted ->
+        ZlinkHub.injectTouch(pointers.map { ZlinkWire.Contact(it.id, it.x.toInt(), it.y.toInt(), it.id !in lifted) })
     }
 
-    /** The one finger CarPlay is told about, or -1 when none is down. */
-    private var touchPointer = -1
+    /** The Android pointers CarPlay is told about, by its finger slot (0, 1); -1 where the slot is free. */
+    private val touchPointers = intArrayOf(-1, -1)
 
     /**
      * The picture fills the view, so a touch maps linearly onto the video plane. The plane is the size of the session's
      * video (from its SPS, kept in [ZlinkVideoSink.cachedWidth]/[ZlinkVideoSink.cachedHeight]); 1024x608 only until the
      * first SPS. A 1280x720 session (carOS K706) otherwise got every touch scaled by 0.8 towards the top left.
+     *
+     * CarPlay takes two fingers (pinch to zoom). Further ones are ignored. Once the first lifts, the gesture is over:
+     * others still down are ignored until a new press.
      */
     private fun forwardTouch(viewW: Int, viewH: Int, e: MotionEvent) {
         if (viewW <= 0 || viewH <= 0) return
         val planeW = ZlinkVideoSink.cachedWidth.takeIf { it > 0 } ?: videoW
         val planeH = ZlinkVideoSink.cachedHeight.takeIf { it > 0 } ?: videoH
-        fun at(index: Int) = com.andrerinas.openheadunit.input.RemoteTouchPolicy.Pointer(
-            0,
+        fun at(slot: Int, index: Int) = com.andrerinas.openheadunit.input.RemoteTouchPolicy.Pointer(
+            slot,
             (e.getX(index) * planeW / viewW).coerceIn(0f, planeW - 1f),
             (e.getY(index) * planeH / viewH).coerceIn(0f, planeH - 1f)
         )
-        if (e.actionMasked == MotionEvent.ACTION_DOWN) {
-            // Each sample as the panel reports it, not once per display refresh, as for Android Auto.
-            window.decorView.requestUnbufferedDispatch(e)
-            touchPointer = e.getPointerId(0)
-            touchSender.press(e.eventTime, at(0), CARPLAY_TOUCH_HZ, Settings(this).carPlayTouchSmoothing)
-            return
+        /** The fingers CarPlay has, where they are in this event. */
+        fun told() = (0..1).mapNotNull { slot ->
+            val index = if (touchPointers[slot] < 0) -1 else e.findPointerIndex(touchPointers[slot])
+            if (index < 0) null else at(slot, index)
         }
-        // Only the first finger counts. Once it lifts, others still down are ignored until a new press.
-        val index = e.findPointerIndex(touchPointer)
-        if (index < 0) return
         when (e.actionMasked) {
-            MotionEvent.ACTION_MOVE -> touchSender.move(e.eventTime, at(index))
-            MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> {
-                touchSender.release(e.eventTime, at(index))
-                touchPointer = -1
+            MotionEvent.ACTION_DOWN -> {
+                // Each sample as the panel reports it, not once per display refresh, as for Android Auto.
+                window.decorView.requestUnbufferedDispatch(e)
+                touchPointers[0] = e.getPointerId(0)
+                touchPointers[1] = -1
+                touchSender.press(e.eventTime, at(0, 0), CARPLAY_TOUCH_HZ, Settings(this).carPlayTouchSmoothing)
             }
-            MotionEvent.ACTION_POINTER_UP -> if (e.actionIndex == index) {
-                touchSender.release(e.eventTime, at(index))
-                touchPointer = -1
+            MotionEvent.ACTION_POINTER_DOWN -> if (touchPointers[0] >= 0 && touchPointers[1] < 0) {
+                touchPointers[1] = e.getPointerId(e.actionIndex)
+                touchSender.join(e.eventTime, told())
             }
+            MotionEvent.ACTION_MOVE -> told().takeIf { it.isNotEmpty() }?.let { touchSender.move(e.eventTime, it) }
+            MotionEvent.ACTION_POINTER_UP -> {
+                val id = e.getPointerId(e.actionIndex)
+                if (id == touchPointers[1]) {
+                    touchSender.lift(e.eventTime, told(), setOf(1))
+                    touchPointers[1] = -1
+                } else if (id == touchPointers[0]) {
+                    liftAll(e.eventTime, told())
+                }
+            }
+            MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> liftAll(e.eventTime, told())
         }
+    }
+
+    private fun liftAll(at: Long, pointers: List<com.andrerinas.openheadunit.input.RemoteTouchPolicy.Pointer>) {
+        if (pointers.isNotEmpty()) touchSender.lift(at, pointers, pointers.map { it.id }.toSet())
+        touchPointers.fill(-1)
     }
 
     companion object {

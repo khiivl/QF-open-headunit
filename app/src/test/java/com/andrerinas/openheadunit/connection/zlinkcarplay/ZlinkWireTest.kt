@@ -18,6 +18,13 @@ class ZlinkWireTest {
         assertArrayEquals(hex("ffffff100000000c000001110a0a080010b00218bc022000"), ZlinkWire.encodeTouch(304, 316, false))
     }
 
+    @Test fun twoFingersAreTwoEntriesOfOneEvent() {
+        val frame = ZlinkWire.encodeTouches(
+            listOf(ZlinkWire.Contact(0, 740, 268, true), ZlinkWire.Contact(1, 304, 316, false))
+        )
+        assertArrayEquals(hex("ffffff1000000018" + "00000111" + "0a0a080010e405188c022001" + "0a0a080110b00218bc022000"), frame)
+    }
+
     @Test fun keyEncodingMatchesWireFormat() {
         // KEYCODE_BACK = 4, down
         val down = ZlinkWire.encodeKey(4, true)
