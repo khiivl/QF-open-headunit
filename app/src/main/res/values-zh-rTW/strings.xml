@@ -1940,7 +1940,9 @@
     <string name="home_title_carplay_ready">連線至 CarPlay</string>
     <string name="home_action_connect_carplay">連線 CarPlay</string>
     <string name="home_action_return_to_carplay">返回 CarPlay</string>
-    <string name="drawer_delete_app">刪除應用程式</string>
+    <string name="app_uninstall">解除安裝</string>
+    <string name="app_uninstall_question">確定要解除安裝 %1$s 嗎？</string>
+    <string name="home_favorite_remove">從清單中移除</string>
     <string name="drawer_delete_app_failed">無法刪除 %1$s：本主機未提供解除安裝畫面。</string>
     <string name="drawer_kill_app">強制停止應用程式</string>
     <string name="drawer_kill_app_done">已停止 %1$s</string>

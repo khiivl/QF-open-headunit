@@ -1942,7 +1942,9 @@ Ha nem történik semmi, indítsa el a CarPlay-t az iPhone-ján.</string>
     <string name="home_title_carplay_ready">Csatlakozás a CarPlay-hez</string>
     <string name="home_action_connect_carplay">CarPlay csatlakoztatása</string>
     <string name="home_action_return_to_carplay">Vissza a CarPlay-hez</string>
-    <string name="drawer_delete_app">Alkalmazás törlése</string>
+    <string name="app_uninstall">Eltávolítás</string>
+    <string name="app_uninstall_question">Biztosan eltávolítja a következőt: %1$s?</string>
+    <string name="home_favorite_remove">Eltávolítás a listáról</string>
     <string name="drawer_delete_app_failed">A(z) %1$s nem törölhető: ez az egység nem kínál eltávolító képernyőt.</string>
     <string name="drawer_kill_app">Alkalmazás leállítása</string>
     <string name="drawer_kill_app_done">%1$s leállítva</string>

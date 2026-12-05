@@ -1959,7 +1959,9 @@
     <string name="native_aa_enable_bluetooth">Увімкнути вибраний адаптер Bluetooth для Native AA</string>
     <string name="native_aa_enable_bluetooth_description">Вмикає вибраний адаптер Android перед обміном даними. За замовчуванням вимкнено.</string>
     <string name="oem_app_backend_system">Спосіб виконання: системний додаток (uid 1000)</string>
-    <string name="drawer_delete_app">Видалити додаток</string>
+    <string name="app_uninstall">Видалити</string>
+    <string name="app_uninstall_question">Ви впевнені, що хочете видалити %1$s?</string>
+    <string name="home_favorite_remove">Прибрати зі списку</string>
     <string name="drawer_delete_app_failed">Не вдалося видалити %1$s: на цьому пристрої немає екрана видалення.</string>
     <string name="drawer_kill_app">Зупинити додаток</string>
     <string name="drawer_kill_app_done">%1$s зупинено</string>

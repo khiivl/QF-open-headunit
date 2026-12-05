@@ -1936,7 +1936,9 @@
     <string name="home_title_carplay_ready">CarPlay에 연결</string>
     <string name="home_action_connect_carplay">CarPlay 연결</string>
     <string name="home_action_return_to_carplay">CarPlay로 돌아가기</string>
-    <string name="drawer_delete_app">앱 삭제</string>
+    <string name="app_uninstall">설치 삭제</string>
+    <string name="app_uninstall_question">정말로 %1$s 설치를 삭제하시겠습니까?</string>
+    <string name="home_favorite_remove">목록에서 제거</string>
     <string name="drawer_delete_app_failed">%1$s을(를) 삭제할 수 없습니다. 이 헤드유닛에는 제거 화면이 없습니다.</string>
     <string name="drawer_kill_app">앱 강제 종료</string>
     <string name="drawer_kill_app_done">%1$s이(가) 중지되었습니다</string>

@@ -1989,7 +1989,9 @@ Jika tidak terjadi apa-apa, jalankan CarPlay di iPhone Anda.</string>
     <string name="home_title_carplay_ready">Hubungkan ke CarPlay</string>
     <string name="home_action_connect_carplay">Hubungkan CarPlay</string>
     <string name="home_action_return_to_carplay">Kembali ke CarPlay</string>
-    <string name="drawer_delete_app">Hapus aplikasi</string>
+    <string name="app_uninstall">Hapus instalan</string>
+    <string name="app_uninstall_question">Apakah Anda yakin ingin menghapus instalan %1$s?</string>
+    <string name="home_favorite_remove">Hapus dari daftar</string>
     <string name="drawer_delete_app_failed">%1$s tidak dapat dihapus: unit ini tidak menyediakan layar pencopotan.</string>
     <string name="drawer_kill_app">Hentikan aplikasi</string>
     <string name="drawer_kill_app_done">%1$s telah dihentikan</string>

@@ -1944,7 +1944,9 @@
     <string name="home_title_carplay_ready">CarPlay に接続</string>
     <string name="home_action_connect_carplay">CarPlay を接続</string>
     <string name="home_action_return_to_carplay">CarPlay に戻る</string>
-    <string name="drawer_delete_app">アプリを削除</string>
+    <string name="app_uninstall">アンインストール</string>
+    <string name="app_uninstall_question">%1$sをアンインストールしてもよろしいですか？</string>
+    <string name="home_favorite_remove">リストから削除</string>
     <string name="drawer_delete_app_failed">%1$s を削除できませんでした: このユニットにはアンインストール画面がありません。</string>
     <string name="drawer_kill_app">アプリを強制終了</string>
     <string name="drawer_kill_app_done">%1$s を停止しました</string>

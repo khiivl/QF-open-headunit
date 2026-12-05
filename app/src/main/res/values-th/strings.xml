@@ -1995,7 +1995,9 @@
     <string name="home_title_carplay_ready">เชื่อมต่อ CarPlay</string>
     <string name="home_action_connect_carplay">เชื่อมต่อ CarPlay</string>
     <string name="home_action_return_to_carplay">กลับไปที่ CarPlay</string>
-    <string name="drawer_delete_app">ลบแอป</string>
+    <string name="app_uninstall">ถอนการติดตั้ง</string>
+    <string name="app_uninstall_question">คุณแน่ใจหรือไม่ว่าต้องการถอนการติดตั้ง %1$s</string>
+    <string name="home_favorite_remove">นำออกจากรายการ</string>
     <string name="drawer_delete_app_failed">ไม่สามารถลบ %1$s ได้: เครื่องนี้ไม่มีหน้าจอถอนการติดตั้ง</string>
     <string name="drawer_kill_app">บังคับหยุดแอป</string>
     <string name="drawer_kill_app_done">หยุด %1$s แล้ว</string>

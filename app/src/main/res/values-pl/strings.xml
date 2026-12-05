@@ -1947,7 +1947,9 @@ Jeśli nic się nie dzieje, uruchom CarPlay na swoim iPhonie.</string>
     <string name="home_title_carplay_ready">Połącz z CarPlay</string>
     <string name="home_action_connect_carplay">Połącz CarPlay</string>
     <string name="home_action_return_to_carplay">Wróć do CarPlay</string>
-    <string name="drawer_delete_app">Usuń aplikację</string>
+    <string name="app_uninstall">Odinstaluj</string>
+    <string name="app_uninstall_question">Czy na pewno chcesz odinstalować %1$s?</string>
+    <string name="home_favorite_remove">Usuń z listy</string>
     <string name="drawer_delete_app_failed">Nie można usunąć %1$s: ta jednostka nie udostępnia ekranu odinstalowywania.</string>
     <string name="drawer_kill_app">Zatrzymaj aplikację</string>
     <string name="drawer_kill_app_done">Zatrzymano %1$s</string>

@@ -1940,7 +1940,9 @@
     <string name="home_title_carplay_ready">连接到 CarPlay</string>
     <string name="home_action_connect_carplay">连接 CarPlay</string>
     <string name="home_action_return_to_carplay">返回 CarPlay</string>
-    <string name="drawer_delete_app">删除应用</string>
+    <string name="app_uninstall">卸载</string>
+    <string name="app_uninstall_question">确定要卸载 %1$s 吗？</string>
+    <string name="home_favorite_remove">从列表中移除</string>
     <string name="drawer_delete_app_failed">无法删除 %1$s：本主机未提供卸载界面。</string>
     <string name="drawer_kill_app">强行停止应用</string>
     <string name="drawer_kill_app_done">已停止 %1$s</string>

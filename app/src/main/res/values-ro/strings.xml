@@ -1940,7 +1940,9 @@ Dacă nu se întâmplă nimic, pornește CarPlay pe iPhone.</string>
     <string name="home_title_carplay_ready">Conectare la CarPlay</string>
     <string name="home_action_connect_carplay">Conectează CarPlay</string>
     <string name="home_action_return_to_carplay">Înapoi la CarPlay</string>
-    <string name="drawer_delete_app">Șterge aplicația</string>
+    <string name="app_uninstall">Dezinstalare</string>
+    <string name="app_uninstall_question">Sigur doriți să dezinstalați %1$s?</string>
+    <string name="home_favorite_remove">Eliminare din listă</string>
     <string name="drawer_delete_app_failed">%1$s nu a putut fi ștearsă: această unitate nu oferă un ecran de dezinstalare.</string>
     <string name="drawer_kill_app">Oprește aplicația</string>
     <string name="drawer_kill_app_done">%1$s a fost oprită</string>

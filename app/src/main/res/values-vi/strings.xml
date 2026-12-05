@@ -1944,7 +1944,9 @@ Nếu không thấy gì, hãy khởi động CarPlay trên iPhone của bạn.</
     <string name="home_title_carplay_ready">Kết nối với CarPlay</string>
     <string name="home_action_connect_carplay">Kết nối CarPlay</string>
     <string name="home_action_return_to_carplay">Quay lại CarPlay</string>
-    <string name="drawer_delete_app">Xóa ứng dụng</string>
+    <string name="app_uninstall">Gỡ cài đặt</string>
+    <string name="app_uninstall_question">Bạn có chắc chắn muốn gỡ cài đặt %1$s không?</string>
+    <string name="home_favorite_remove">Xóa khỏi danh sách</string>
     <string name="drawer_delete_app_failed">Không thể xóa %1$s: thiết bị này không có màn hình gỡ cài đặt.</string>
     <string name="drawer_kill_app">Dừng ứng dụng</string>
     <string name="drawer_kill_app_done">Đã dừng %1$s</string>

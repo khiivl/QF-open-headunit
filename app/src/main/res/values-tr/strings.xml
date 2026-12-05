@@ -1937,7 +1937,9 @@ Hiçbir şey olmazsa iPhone\'unuzda CarPlay\'i başlatın.</string>
     <string name="home_title_carplay_ready">CarPlay\'e bağlan</string>
     <string name="home_action_connect_carplay">CarPlay\'i bağla</string>
     <string name="home_action_return_to_carplay">CarPlay\'e dön</string>
-    <string name="drawer_delete_app">Uygulamayı sil</string>
+    <string name="app_uninstall">Kaldır</string>
+    <string name="app_uninstall_question">%1$s uygulamasını kaldırmak istediğinizden emin misiniz?</string>
+    <string name="home_favorite_remove">Listeden kaldır</string>
     <string name="drawer_delete_app_failed">%1$s silinemedi: bu ünitede kaldırma ekranı bulunmuyor.</string>
     <string name="drawer_kill_app">Uygulamayı durdur</string>
     <string name="drawer_kill_app_done">%1$s durduruldu</string>

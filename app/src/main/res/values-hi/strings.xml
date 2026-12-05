@@ -1988,7 +1988,9 @@
     <string name="home_title_carplay_ready">CarPlay से कनेक्ट करें</string>
     <string name="home_action_connect_carplay">CarPlay कनेक्ट करें</string>
     <string name="home_action_return_to_carplay">CarPlay पर लौटें</string>
-    <string name="drawer_delete_app">ऐप हटाएँ</string>
+    <string name="app_uninstall">अनइंस्टॉल करें</string>
+    <string name="app_uninstall_question">क्या आप वाकई %1$s को अनइंस्टॉल करना चाहते हैं?</string>
+    <string name="home_favorite_remove">सूची से हटाएं</string>
     <string name="drawer_delete_app_failed">%1$s को हटाया नहीं जा सका: इस यूनिट में अनइंस्टॉल स्क्रीन नहीं है।</string>
     <string name="drawer_kill_app">ऐप बंद करें</string>
     <string name="drawer_kill_app_done">%1$s को रोक दिया गया</string>

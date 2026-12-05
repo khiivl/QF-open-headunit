@@ -1942,7 +1942,9 @@ Pokud se nic neděje, spusťte CarPlay na svém iPhonu.</string>
     <string name="home_title_carplay_ready">Připojit ke CarPlay</string>
     <string name="home_action_connect_carplay">Připojit CarPlay</string>
     <string name="home_action_return_to_carplay">Zpět do CarPlay</string>
-    <string name="drawer_delete_app">Odstranit aplikaci</string>
+    <string name="app_uninstall">Odinstalovat</string>
+    <string name="app_uninstall_question">Opravdu chcete odinstalovat %1$s?</string>
+    <string name="home_favorite_remove">Odebrat ze seznamu</string>
     <string name="drawer_delete_app_failed">%1$s se nepodařilo odstranit: tato jednotka nenabízí obrazovku odinstalace.</string>
     <string name="drawer_kill_app">Ukončit aplikaci</string>
     <string name="drawer_kill_app_done">Aplikace %1$s byla zastavena</string>

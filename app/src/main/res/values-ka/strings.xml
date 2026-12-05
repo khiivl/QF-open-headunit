@@ -1927,7 +1927,9 @@
     <string name="home_title_carplay_ready">CarPlay-სთან დაკავშირება</string>
     <string name="home_action_connect_carplay">CarPlay-ს დაკავშირება</string>
     <string name="home_action_return_to_carplay">CarPlay-ში დაბრუნება</string>
-    <string name="drawer_delete_app">აპის წაშლა</string>
+    <string name="app_uninstall">დეინსტალაცია</string>
+    <string name="app_uninstall_question">დარწმუნებული ხართ, რომ გსურთ %1$s-ის დეინსტალაცია?</string>
+    <string name="home_favorite_remove">სიიდან ამოშლა</string>
     <string name="drawer_delete_app_failed">%1$s ვერ წაიშალა: ამ მოწყობილობას წაშლის ეკრანი არ აქვს.</string>
     <string name="drawer_kill_app">აპის გაჩერება</string>
     <string name="drawer_kill_app_done">%1$s გაჩერდა</string>

@@ -1846,7 +1846,7 @@ class HomeFragment : Fragment() {
                 openAppDrawer(favoriteSlot = slot)
                 true
             }
-            menu.add(R.string.remove).setOnMenuItemClickListener {
+            menu.add(R.string.home_favorite_remove).setOnMenuItemClickListener {
                 appSettings.homeFavoriteApps = FavoriteAppsPolicy.remove(appSettings.homeFavoriteApps, slot)
                 loadFavorites()
                 true
@@ -1856,6 +1856,20 @@ class HomeFragment : Fragment() {
                 is FavoriteTarget.App -> target.packageName
                 is FavoriteTarget.Shortcut -> target.packageName
                 is FavoriteTarget.Empty -> null
+            }
+            // A shortcut is not an app, so only an app's own tile offers to uninstall it.
+            val target = appSettings.homeFavoriteApps[slot]
+            if (target is FavoriteTarget.App && AppUninstaller.canUninstall(requireContext(), target.packageName)) {
+                menu.add(R.string.app_uninstall).setOnMenuItemClickListener {
+                    val ctx = requireContext()
+                    val label = try {
+                        ctx.packageManager.getApplicationLabel(ctx.packageManager.getApplicationInfo(target.packageName, 0)).toString()
+                    } catch (_: Exception) {
+                        target.packageName
+                    }
+                    AppUninstaller.confirm(ctx, target.packageName, label)
+                    true
+                }
             }
             if (packageName != null && appSettings.enableCarLauncher) {
                 menu.add(R.string.drawer_kill_app).setOnMenuItemClickListener {

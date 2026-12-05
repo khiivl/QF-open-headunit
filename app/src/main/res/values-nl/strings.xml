@@ -1946,7 +1946,9 @@ Als er niets gebeurt, start CarPlay dan op je iPhone.</string>
     <string name="home_title_carplay_ready">Verbinden met CarPlay</string>
     <string name="home_action_connect_carplay">CarPlay verbinden</string>
     <string name="home_action_return_to_carplay">Terug naar CarPlay</string>
-    <string name="drawer_delete_app">App verwijderen</string>
+    <string name="app_uninstall">Verwijderen</string>
+    <string name="app_uninstall_question">Weet je zeker dat je %1$s wilt verwijderen?</string>
+    <string name="home_favorite_remove">Verwijderen uit lijst</string>
     <string name="drawer_delete_app_failed">%1$s kon niet worden verwijderd: deze unit biedt geen scherm voor verwijderen.</string>
     <string name="drawer_kill_app">App stoppen</string>
     <string name="drawer_kill_app_done">%1$s is gestopt</string>

@@ -1944,7 +1944,9 @@ Se non succede nulla, avvia CarPlay sul tuo iPhone.</string>
     <string name="home_title_carplay_ready">Connetti a CarPlay</string>
     <string name="home_action_connect_carplay">Connetti CarPlay</string>
     <string name="home_action_return_to_carplay">Torna a CarPlay</string>
-    <string name="drawer_delete_app">Elimina app</string>
+    <string name="app_uninstall">Disinstalla</string>
+    <string name="app_uninstall_question">Vuoi davvero disinstallare %1$s?</string>
+    <string name="home_favorite_remove">Rimuovi dall\'elenco</string>
     <string name="drawer_delete_app_failed">Impossibile eliminare %1$s: questa unità non offre una schermata di disinstallazione.</string>
     <string name="drawer_kill_app">Termina app</string>
     <string name="drawer_kill_app_done">%1$s è stata arrestata</string>

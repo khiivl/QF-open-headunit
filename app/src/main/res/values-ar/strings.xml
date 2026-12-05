@@ -1943,7 +1943,9 @@
     <string name="home_title_carplay_ready">الاتصال بـ CarPlay</string>
     <string name="home_action_connect_carplay">توصيل CarPlay</string>
     <string name="home_action_return_to_carplay">العودة إلى CarPlay</string>
-    <string name="drawer_delete_app">حذف التطبيق</string>
+    <string name="app_uninstall">إلغاء التثبيت</string>
+    <string name="app_uninstall_question">هل تريد بالتأكيد إلغاء تثبيت %1$s؟</string>
+    <string name="home_favorite_remove">إزالة من القائمة</string>
     <string name="drawer_delete_app_failed">تعذّر حذف %1$s: لا توفر هذه الوحدة شاشة لإلغاء التثبيت.</string>
     <string name="drawer_kill_app">إيقاف التطبيق</string>
     <string name="drawer_kill_app_done">تم إيقاف %1$s</string>
